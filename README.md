@@ -28,7 +28,7 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><a href="#projects-on-the-site"><b>🚀 16</b></a><br><sub>projects on the site</sub></td>
+    <td align="center" width="25%"><a href="#projects-on-the-site"><b>🚀 23</b></a><br><sub>projects on the site</sub></td>
     <td align="center" width="25%"><a href="https://noyaadivi.github.io/noya-website"><b>🌍 HE · EN</b></a><br><sub>bilingual, RTL ready</sub></td>
     <td align="center" width="25%"><a href="https://noyaadivi.github.io/noya-website"><b>🌙 Dark</b></a><br><sub>dark mode</sub></td>
     <td align="center" width="25%"><a href="index.html"><b>📄 1</b></a><br><sub>file, no build step</sub></td>
@@ -44,6 +44,13 @@
 - 🎧 **[Kashuv](https://github.com/NoyaAdivi/kashuv)** - live Zoom transcription, focus help and summaries, all on your computer · [live](https://noyaadivi.github.io/kashuv/)
 - 🍽️ **[Okeat Lens](https://github.com/NoyaAdivi/okeat-lens)** - recognizes a dish from a photo and shows what you can eat · [live](https://noyaadivi.github.io/okeat-lens/)
 - 🔐 **[LeakLens](https://github.com/NoyaAdivi/LeakLens)** - password strength, breach checks and safe passphrases · [live](https://noyaadivi.github.io/LeakLens/)
+- 📚 **[Mekor](https://github.com/NoyaAdivi/mekor)** - answers from your course files, with the exact source page · [live](https://noyaadivi.github.io/mekor/)
+- 📋 **[Boardly](https://github.com/NoyaAdivi/boardly)** - shared kanban board that updates live for the whole team · [live](https://noyaadivi.github.io/boardly/)
+- ♿ **[Negishon](https://github.com/NoyaAdivi/negishon)** - accessibility checker with a Hebrew report by the Israeli standard · [live](https://noyaadivi.github.io/negishon/)
+- 🛒 **[Sali](https://github.com/NoyaAdivi/sali)** - finds the cheapest supermarket basket near you · [live](https://noyaadivi.github.io/sali/)
+- 🚌 **[Busly](https://github.com/NoyaAdivi/busly)** - when your bus really comes, by its live GPS · [live](https://noyaadivi.github.io/busly/)
+- 💼 **[Jobly](https://github.com/NoyaAdivi/jobly)** - student job search, application tracker and writing help · [live](https://noyaadivi.github.io/jobly/)
+- 🛡️ **[Keeply](https://github.com/NoyaAdivi/keeply)** - snap receipts and get reminded before warranties end · [live](https://noyaadivi.github.io/keeply/)
 - 🏡 **[Nestly](https://github.com/NoyaAdivi/nestly)** - household chores and one shared shopping list for the whole family · [live](https://noyaadivi.github.io/nestly/)
 - 🔔 **[Nudgy](https://github.com/NoyaAdivi/nudgy-bot)** - Telegram bot that reminds you of assignment deadlines
 - 🌸 **[FocusBloom](https://github.com/NoyaAdivi/FocusBloom)** - Chrome extension that blocks distracting sites while you study

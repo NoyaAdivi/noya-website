@@ -335,6 +335,19 @@
 
     .demo-note { color: var(--ink-soft); font-size: .82rem; margin: .8rem 0 0; }
     .demo-note:empty { display: none; }
+    .term-dialog.try-mode { width: min(30rem, calc(100vw - 1rem)); padding: 1.2rem 1.2rem 1rem; }
+    .try-wrap { display: flex; justify-content: center; margin-top: .4rem; }
+    .try-phone { position: relative; width: min(390px, 100%); height: min(68vh, 740px); border-radius: 2rem; padding: .5rem; background: linear-gradient(135deg, #e9e2ff, #ffe3ec 50%, #dff4ec); box-shadow: var(--shadow-lg); }
+    .try-phone iframe { position: relative; width: 100%; height: 100%; border: 0; border-radius: 1.55rem; background: #fff; display: block; opacity: 0; transition: opacity .4s ease; }
+    .try-phone.loaded iframe { opacity: 1; }
+    .try-load { position: absolute; inset: .5rem; border-radius: 1.55rem; display: grid; place-items: center; background: var(--surface-solid); }
+    .try-load span { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 4px solid #e4dcff; border-top-color: #a493e0; animation: trySpin .9s linear infinite; }
+    .try-phone.loaded .try-load { display: none; }
+    @keyframes trySpin { to { transform: rotate(1turn); } }
+    .try-actions { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: .9rem; }
+    :root[data-theme="dark"] .try-phone { background: linear-gradient(135deg, rgba(164,147,224,.35), rgba(240,168,192,.25) 50%, rgba(127,211,176,.25)); }
+    @media (max-width: 575.98px) { .try-phone { height: calc(100dvh - 15.5rem); } }
+    @media (prefers-reduced-motion: reduce) { .try-load span { animation: none; } }
     .term-dialog .terminal pre { min-height: 15rem; }
     /* Telegram mock */
     .tg { border-radius: 1.2rem; overflow: hidden; box-shadow: var(--shadow-lg); background: #dfe9f3; }
@@ -1192,6 +1205,97 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
               </div>
             </article>
           </div>
+          <!-- Mekor -->
+          <div class="col-6 col-lg-3 project-col mini" data-cat="ml">
+            <article class="glass project reveal tilt">
+              <div class="cover cover-img"><a class="cover-link" href="https://noyaadivi.github.io/mekor/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><img src="assets/projects/mekor-en.jpg" data-src-he="assets/projects/mekor-he.jpg" alt="Mekor answering a question with the source page" data-i18n-alt="mekorAlt" loading="lazy" width="1200" height="627"></div>
+              <div class="body">
+                <div class="tag-line"><span data-i18n="mekorTag">AI · RAG · Study tool</span></div>
+                <h3><a class="proj-link" href="https://noyaadivi.github.io/mekor/" target="_blank" rel="noopener">📚 Mekor</a></h3>
+                <p data-i18n="mekorDesc">Upload your course files and ask in plain words. Every answer is built only from your materials and points to the exact file and page, with Hebrew-aware search, practice quizzes and full offline use.</p>
+                <div><span class="chip c-blue">PDF.js</span><span class="chip c-lav">BM25 search</span><span class="chip c-mint">IndexedDB</span><span class="chip c-peach">PWA</span></div>
+                <div class="links"><button type="button" class="btn btn-soft btn-sm btn-demo" data-try="mekor" data-i18n="tryHere">▶ Try it here</button><a class="btn btn-main btn-sm" href="https://noyaadivi.github.io/mekor/" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a> <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/mekor" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a></div>
+              </div>
+            </article>
+          </div>
+          <!-- Boardly -->
+          <div class="col-6 col-lg-3 project-col mini" data-cat="web">
+            <article class="glass project reveal tilt">
+              <div class="cover cover-img"><a class="cover-link" href="https://noyaadivi.github.io/boardly/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><img src="assets/projects/boardly-en.jpg" data-src-he="assets/projects/boardly-he.jpg" alt="Boardly kanban board with sticky notes" data-i18n-alt="boardAlt" loading="lazy" width="1200" height="627"></div>
+              <div class="body">
+                <div class="tag-line"><span data-i18n="boardTag">Real time · Supabase · PWA</span></div>
+                <h3><a class="proj-link" href="https://noyaadivi.github.io/boardly/" target="_blank" rel="noopener">📋 Boardly</a></h3>
+                <p data-i18n="boardDesc">A shared kanban board for the whole team. Drag cards with a mouse, touch or pen, invite by link as owner, editor or viewer, and every change shows up on everyone's screen live.</p>
+                <div><span class="chip c-blue">Supabase Realtime</span><span class="chip c-lav">Pointer Events</span><span class="chip c-mint">Vanilla JS</span><span class="chip c-peach">PWA</span></div>
+                <div class="links"><button type="button" class="btn btn-soft btn-sm btn-demo" data-try="boardly" data-i18n="tryHere">▶ Try it here</button><a class="btn btn-main btn-sm" href="https://noyaadivi.github.io/boardly/" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a> <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/boardly" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a></div>
+              </div>
+            </article>
+          </div>
+          <!-- Negishon -->
+          <div class="col-6 col-lg-3 project-col mini" data-cat="web">
+            <article class="glass project reveal tilt">
+              <div class="cover cover-img"><a class="cover-link" href="https://noyaadivi.github.io/negishon/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><img src="assets/projects/negishon-en.jpg" data-src-he="assets/projects/negishon-he.jpg" alt="Negishon accessibility report with issues to fix" data-i18n-alt="negiAlt" loading="lazy" width="1200" height="627"></div>
+              <div class="body">
+                <div class="tag-line"><span data-i18n="negiTag">Accessibility · IS 5568 · WCAG</span></div>
+                <h3><a class="proj-link" href="https://noyaadivi.github.io/negishon/" target="_blank" rel="noopener">♿ Negishon</a></h3>
+                <p data-i18n="negiDesc">Paste a site address or HTML and get a Hebrew report by the Israeli accessibility standard: 24 WCAG 2.0 AA rules, real contrast on the rendered page and before and after code for every fix.</p>
+                <div><span class="chip c-blue">WCAG 2.0 AA</span><span class="chip c-lav">iframe sandbox</span><span class="chip c-mint">Vanilla JS</span><span class="chip c-peach">PWA</span></div>
+                <div class="links"><button type="button" class="btn btn-soft btn-sm btn-demo" data-try="negishon" data-i18n="tryHere">▶ Try it here</button><a class="btn btn-main btn-sm" href="https://noyaadivi.github.io/negishon/" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a> <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/negishon" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a></div>
+              </div>
+            </article>
+          </div>
+          <!-- Sali -->
+          <div class="col-6 col-lg-3 project-col mini" data-cat="web">
+            <article class="glass project reveal tilt">
+              <div class="cover cover-img"><a class="cover-link" href="https://noyaadivi.github.io/sali/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><img src="assets/projects/sali-en.jpg" data-src-he="assets/projects/sali-he.jpg" alt="Sali comparing a shopping basket between supermarkets" data-i18n-alt="saliAlt" loading="lazy" width="1200" height="627"></div>
+              <div class="body">
+                <div class="tag-line"><span data-i18n="saliTag">Price data · Maps · PWA</span></div>
+                <h3><a class="proj-link" href="https://noyaadivi.github.io/sali/" target="_blank" rel="noopener">🛒 Sali</a></h3>
+                <p data-i18n="saliDesc">Build a shopping list once and see which nearby supermarket gives the cheapest basket. Compares 45 branches of 5 chains on a map, by distance, with 30 days of price history per product.</p>
+                <div><span class="chip c-blue">Leaflet</span><span class="chip c-lav">OpenStreetMap</span><span class="chip c-mint">Vanilla JS</span><span class="chip c-peach">PWA</span></div>
+                <div class="links"><button type="button" class="btn btn-soft btn-sm btn-demo" data-try="sali" data-i18n="tryHere">▶ Try it here</button><a class="btn btn-main btn-sm" href="https://noyaadivi.github.io/sali/" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a> <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/sali" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a></div>
+              </div>
+            </article>
+          </div>
+          <!-- Busly -->
+          <div class="col-6 col-lg-3 project-col mini more-proj" data-cat="web">
+            <article class="glass project reveal tilt">
+              <div class="cover cover-img"><a class="cover-link" href="https://noyaadivi.github.io/busly/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><img src="assets/projects/busly-en.jpg" data-src-he="assets/projects/busly-he.jpg" alt="Busly showing live bus arrival times" data-i18n-alt="busAlt" loading="lazy" width="1200" height="627"></div>
+              <div class="body">
+                <div class="tag-line"><span data-i18n="busTag">Live data · Public transport · PWA</span></div>
+                <h3><a class="proj-link" href="https://noyaadivi.github.io/busly/" target="_blank" rel="noopener">🚌 Busly</a></h3>
+                <p data-i18n="busDesc">When will the bus really come? Busly reads the bus's live GPS from open government data, tells you exactly when to leave by your walking time and falls back to the timetable offline.</p>
+                <div><span class="chip c-blue">Open Bus Stride</span><span class="chip c-lav">Leaflet</span><span class="chip c-mint">Vanilla JS</span><span class="chip c-peach">PWA</span></div>
+                <div class="links"><button type="button" class="btn btn-soft btn-sm btn-demo" data-try="busly" data-i18n="tryHere">▶ Try it here</button><a class="btn btn-main btn-sm" href="https://noyaadivi.github.io/busly/" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a> <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/busly" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a></div>
+              </div>
+            </article>
+          </div>
+          <!-- Jobly -->
+          <div class="col-6 col-lg-3 project-col mini more-proj" data-cat="web">
+            <article class="glass project reveal tilt">
+              <div class="cover cover-img"><a class="cover-link" href="https://noyaadivi.github.io/jobly/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><img src="assets/projects/jobly-en.jpg" data-src-he="assets/projects/jobly-he.jpg" alt="Jobly student job search and application tracker" data-i18n-alt="jobAlt" loading="lazy" width="1200" height="627"></div>
+              <div class="body">
+                <div class="tag-line"><span data-i18n="jobTag">Job search · Gemini · PWA</span></div>
+                <h3><a class="proj-link" href="https://noyaadivi.github.io/jobly/" target="_blank" rel="noopener">💼 Jobly</a></h3>
+                <p data-i18n="jobDesc">A student job hunt in one place: ready searches on 6 job sites, an application tracker from saved to offer, and cover letters and messages written from templates or with Gemini.</p>
+                <div><span class="chip c-blue">Gemini API</span><span class="chip c-lav">Vanilla JS</span><span class="chip c-mint">localStorage</span><span class="chip c-peach">PWA</span></div>
+                <div class="links"><button type="button" class="btn btn-soft btn-sm btn-demo" data-try="jobly" data-i18n="tryHere">▶ Try it here</button><a class="btn btn-main btn-sm" href="https://noyaadivi.github.io/jobly/" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a> <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/jobly" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a></div>
+              </div>
+            </article>
+          </div>
+          <!-- Keeply -->
+          <div class="col-6 col-lg-3 project-col mini more-proj" data-cat="ml">
+            <article class="glass project reveal tilt">
+              <div class="cover cover-img"><a class="cover-link" href="https://noyaadivi.github.io/keeply/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><img src="assets/projects/keeply-en.jpg" data-src-he="assets/projects/keeply-he.jpg" alt="Keeply keeping receipts and warranties" data-i18n-alt="keepAlt" loading="lazy" width="1200" height="627"></div>
+              <div class="body">
+                <div class="tag-line"><span data-i18n="keepTag">OCR · Receipts · PWA</span></div>
+                <h3><a class="proj-link" href="https://noyaadivi.github.io/keeply/" target="_blank" rel="noopener">🛡️ Keeply</a></h3>
+                <p data-i18n="keepDesc">Snap a receipt and Keeply reads the store, date and total in Hebrew or English, keeps it on your phone and adds a calendar reminder before the warranty runs out.</p>
+                <div><span class="chip c-blue">Tesseract.js</span><span class="chip c-lav">IndexedDB</span><span class="chip c-mint">Vanilla JS</span><span class="chip c-peach">PWA</span></div>
+                <div class="links"><button type="button" class="btn btn-soft btn-sm btn-demo" data-try="keeply" data-i18n="tryHere">▶ Try it here</button><a class="btn btn-main btn-sm" href="https://noyaadivi.github.io/keeply/" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a> <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/keeply" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a></div>
+              </div>
+            </article>
+          </div>
           <!-- Nestly -->
           <div class="col-6 col-lg-3 project-col mini more-proj" data-cat="web">
             <article class="glass project reveal tilt">
@@ -1337,7 +1441,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
           </div>
         </div>
         <div class="text-center mt-4" id="moreWrap">
-          <button type="button" class="btn btn-soft" id="moreBtn" aria-expanded="false" aria-controls="projectGrid"><span data-i18n="moreShow">Show all 17 projects</span> <span class="chev" aria-hidden="true">▾</span></button>
+          <button type="button" class="btn btn-soft" id="moreBtn" aria-expanded="false" aria-controls="projectGrid"><span data-i18n="moreShow">Show all 24 projects</span> <span class="chev" aria-hidden="true">▾</span></button>
         </div>
       </div>
     </section>
@@ -1539,15 +1643,15 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
         </div>
         <div class="row g-4 mt-1">
           <div class="col-md-6 col-lg-4 reveal"><div class="glass skill-group g-blue"><div class="icon" aria-hidden="true">💻</div><h3 data-i18n="sk1">Languages</h3>
-            <button type="button" class="skill" data-uses="Kashuv · Okeat Lens · LeakLens · Nudgy · Sort Photos">Python</button><button type="button" class="skill" data-uses="DiviStay · HaMivchanon">Java</button><button type="button" class="skill" data-uses="Okeat">TypeScript</button><button type="button" class="skill" data-uses="Evenly · Nestly · FocusBloom · Gradely · Pomodoro Timer">JavaScript</button><button type="button" class="skill" data-uses="Okeat · Nudgy">SQL</button><button type="button" class="skill" data-uses="HIT coursework">C</button><button type="button" class="skill" data-uses="HIT coursework">C++</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
+            <button type="button" class="skill" data-uses="Kashuv · Okeat Lens · LeakLens · Nudgy · Sort Photos">Python</button><button type="button" class="skill" data-uses="DiviStay · HaMivchanon">Java</button><button type="button" class="skill" data-uses="Okeat">TypeScript</button><button type="button" class="skill" data-uses="Mekor · Boardly · Negishon · Sali · Busly · Jobly · Keeply · Evenly · Nestly · FocusBloom · Gradely · Pomodoro Timer">JavaScript</button><button type="button" class="skill" data-uses="Okeat · Nudgy">SQL</button><button type="button" class="skill" data-uses="HIT coursework">C</button><button type="button" class="skill" data-uses="HIT coursework">C++</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
           <div class="col-md-6 col-lg-4 reveal"><div class="glass skill-group g-lav"><div class="icon" aria-hidden="true">🌐</div><h3 data-i18n="sk2">Web & Backend</h3>
-            <button type="button" class="skill" data-uses="Okeat">Next.js</button><button type="button" class="skill" data-uses="Okeat">React</button><button type="button" class="skill" data-uses="Evenly">Node.js</button><button type="button" class="skill" data-uses="Evenly">Express</button><button type="button" class="skill" data-uses="DiviStay">Spring Boot</button><button type="button" class="skill" data-uses="LeakLens · Okeat Lens">FastAPI</button><button type="button" class="skill" data-uses="Kashuv">Flask</button><button type="button" class="skill" data-uses="DiviStay · Evenly · LeakLens · Okeat Lens">REST APIs</button><button type="button" class="skill" data-uses="This website · Gradely · Pomodoro Timer">HTML/CSS</button><button type="button" class="skill" data-uses="Nestly">PWA</button><button type="button" class="skill" data-uses="This website">Bootstrap</button><button type="button" class="skill" data-uses="This website">Canvas</button><button type="button" class="skill" data-uses="Gradely · Pomodoro Timer">localStorage</button><button type="button" class="skill" data-uses="LeakLens">Web Crypto</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
+            <button type="button" class="skill" data-uses="Okeat">Next.js</button><button type="button" class="skill" data-uses="Okeat">React</button><button type="button" class="skill" data-uses="Evenly">Node.js</button><button type="button" class="skill" data-uses="Evenly">Express</button><button type="button" class="skill" data-uses="DiviStay">Spring Boot</button><button type="button" class="skill" data-uses="LeakLens · Okeat Lens">FastAPI</button><button type="button" class="skill" data-uses="Kashuv">Flask</button><button type="button" class="skill" data-uses="DiviStay · Evenly · LeakLens · Okeat Lens">REST APIs</button><button type="button" class="skill" data-uses="This website · Gradely · Pomodoro Timer">HTML/CSS</button><button type="button" class="skill" data-uses="Mekor · Boardly · Negishon · Sali · Busly · Jobly · Keeply · Nestly">PWA</button><button type="button" class="skill" data-uses="This website">Bootstrap</button><button type="button" class="skill" data-uses="This website">Canvas</button><button type="button" class="skill" data-uses="Sali · Busly">Leaflet</button><button type="button" class="skill" data-uses="Mekor · Keeply">IndexedDB</button><button type="button" class="skill" data-uses="Jobly · Gradely · Pomodoro Timer">localStorage</button><button type="button" class="skill" data-uses="LeakLens">Web Crypto</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
           <div class="col-md-6 col-lg-4 reveal"><div class="glass skill-group g-mint"><div class="icon" aria-hidden="true">🧠</div><h3 data-i18n="sk3">AI & Data</h3>
-            <button type="button" class="skill" data-uses="Okeat Lens · Sort Photos">PyTorch</button><button type="button" class="skill" data-uses="Okeat Lens · Sort Photos">Computer Vision</button><button type="button" class="skill" data-uses="Kashuv">Speech to text</button><button type="button" class="skill" data-uses="Kashuv">LLMs (Ollama)</button><button type="button" class="skill" data-uses="Text Emotion Recognition">Scikit-Learn</button><button type="button" class="skill" data-uses="Text Emotion Recognition">Pandas</button><button type="button" class="skill" data-uses="Kashuv · Text Emotion Recognition">NumPy</button><button type="button" class="skill" data-uses="Okeat Lens">ONNX</button><button type="button" class="skill" data-uses="Okeat Lens">TensorFlow.js</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
+            <button type="button" class="skill" data-uses="Okeat Lens · Sort Photos">PyTorch</button><button type="button" class="skill" data-uses="Okeat Lens · Sort Photos · Keeply">Computer Vision</button><button type="button" class="skill" data-uses="Kashuv">Speech to text</button><button type="button" class="skill" data-uses="Kashuv">LLMs (Ollama)</button><button type="button" class="skill" data-uses="Mekor">RAG</button><button type="button" class="skill" data-uses="Jobly">Gemini API</button><button type="button" class="skill" data-uses="Keeply">OCR (Tesseract)</button><button type="button" class="skill" data-uses="Text Emotion Recognition">Scikit-Learn</button><button type="button" class="skill" data-uses="Text Emotion Recognition">Pandas</button><button type="button" class="skill" data-uses="Kashuv · Text Emotion Recognition">NumPy</button><button type="button" class="skill" data-uses="Okeat Lens">ONNX</button><button type="button" class="skill" data-uses="Okeat Lens">TensorFlow.js</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
           <div class="col-md-6 col-lg-6 reveal"><div class="glass skill-group g-peach"><div class="icon" aria-hidden="true">🗄️</div><h3 data-i18n="sk4">Databases & Cloud</h3>
-            <button type="button" class="skill" data-uses="Okeat · Nestly">PostgreSQL</button><button type="button" class="skill" data-uses="Okeat">PostGIS</button><button type="button" class="skill" data-uses="Okeat · Nestly">Supabase</button><button type="button" class="skill" data-uses="Nudgy">SQLite</button><button type="button" class="skill" data-uses="HaMivchanon">Firebase</button><button type="button" class="skill" data-uses="Okeat">Vercel</button><button type="button" class="skill" data-uses="Evenly">Railway</button><button type="button" class="skill" data-uses="DiviStay">Render</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
+            <button type="button" class="skill" data-uses="Okeat · Nestly">PostgreSQL</button><button type="button" class="skill" data-uses="Okeat">PostGIS</button><button type="button" class="skill" data-uses="Okeat · Nestly · Boardly">Supabase</button><button type="button" class="skill" data-uses="Nudgy">SQLite</button><button type="button" class="skill" data-uses="HaMivchanon">Firebase</button><button type="button" class="skill" data-uses="Okeat">Vercel</button><button type="button" class="skill" data-uses="Evenly">Railway</button><button type="button" class="skill" data-uses="DiviStay">Render</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
           <div class="col-md-12 col-lg-6 reveal"><div class="glass skill-group g-rose"><div class="icon" aria-hidden="true">🛠️</div><h3 data-i18n="sk5">DevOps & Tools</h3>
-            <button type="button" class="skill" data-uses="All projects">Git</button><button type="button" class="skill" data-uses="DiviStay">Design Patterns</button><button type="button" class="skill" data-uses="DiviStay">UML</button><button type="button" class="skill" data-uses="Photo Twins · Sort Photos">CLI</button><button type="button" class="skill" data-uses="DiviStay · Evenly · LeakLens">Docker</button><button type="button" class="skill" data-uses="Evenly · Okeat Lens · Okeat">GitHub Actions</button><button type="button" class="skill" data-uses="Okeat">Mapbox</button><button type="button" class="skill" data-uses="LeakLens · Nudgy · Photo Twins">pytest</button><button type="button" class="skill" data-uses="FocusBloom">Node test</button><button type="button" class="skill" data-uses="DiviStay">JUnit</button><button type="button" class="skill" data-uses="FocusBloom">Chrome Extensions</button><button type="button" class="skill" data-uses="TCP Chat">Wireshark</button><button type="button" class="skill" data-uses="HIT coursework">Linux</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
+            <button type="button" class="skill" data-uses="All projects">Git</button><button type="button" class="skill" data-uses="DiviStay">Design Patterns</button><button type="button" class="skill" data-uses="DiviStay">UML</button><button type="button" class="skill" data-uses="Photo Twins · Sort Photos">CLI</button><button type="button" class="skill" data-uses="DiviStay · Evenly · LeakLens">Docker</button><button type="button" class="skill" data-uses="Evenly · Okeat Lens · Okeat">GitHub Actions</button><button type="button" class="skill" data-uses="Okeat">Mapbox</button><button type="button" class="skill" data-uses="LeakLens · Nudgy · Photo Twins">pytest</button><button type="button" class="skill" data-uses="FocusBloom">Node test</button><button type="button" class="skill" data-uses="DiviStay">JUnit</button><button type="button" class="skill" data-uses="FocusBloom">Chrome Extensions</button><button type="button" class="skill" data-uses="Negishon · This website">Accessibility (WCAG)</button><button type="button" class="skill" data-uses="TCP Chat">Wireshark</button><button type="button" class="skill" data-uses="HIT coursework">Linux</button><p class="uses idle" aria-live="polite"><span data-i18n="usesHint">Hover or tap a skill to see where I used it</span></p></div></div>
         </div>
       </div>
     </section>
@@ -1660,7 +1764,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
       location: 'ישראל · מחפשת משרת סטודנטית ב-SWE או ML', hint: '✨ העבירו את העכבר מעל השם שלי',
       heroLead: 'סטודנטית שנה ג׳ למדעי המחשב ב-HIT, שהופכת רעיונות לתוכנה שלמה ועובדת, ממסד הנתונים ועד העלייה לאוויר.',
       iBuild: 'אני בונה', ctaWork: 'לפרויקטים שלי ↓', ctaLinkedin: '💼 לינקדאין', ctaGithub: '🐙 גיטהאב',
-      projEyebrow: 'עבודות נבחרות', projTitle: 'פרויקטים 🚀', projSub: 'מוצרי פול-סטאק, בינה מלאכותית, אבטחת מידע ו-DevOps, מסודרים מהמשמעותי ביותר.', moreShow: 'להצגת כל 17 הפרויקטים', moreHide: 'להצגת פחות', demo: '🌐 לדמו החי',
+      projEyebrow: 'עבודות נבחרות', projTitle: 'פרויקטים 🚀', projSub: 'מוצרי פול-סטאק, בינה מלאכותית, אבטחת מידע ו-DevOps, מסודרים מהמשמעותי ביותר.', moreShow: 'להצגת כל 24 הפרויקטים', moreHide: 'להצגת פחות', demo: '🌐 לדמו החי',
       filterAria: 'סינון פרויקטים', fAll: 'הכול', fWeb: 'Full-Stack ו-Web', fMl: 'AI ולמידת מכונה', fSys: 'מערכות, DevOps ואבטחה',
       featured: '★ מומלץ', okeatAlt: 'דף הבית והמפה הארצית של Okeat', okeatTag: 'אפליקציית Web מקצה לקצה',
       okeatNote: 'באוויר מנובמבר 2026, והופיע בכתבה במאקו על בניית מוצרים כמפתחת בעידן ה-AI.', okeatDesc: 'מפה דו-לשונית של יותר מ-20,000 מקומות אוכל כשרים, טבעוניים, צמחוניים וללא גלוטן ברחבי ישראל. אימות קהילתי וניהול נאכפים בתוך מסד הנתונים, עם קריאת תעודות כשרות ב-OCR וניווט קולי בעברית.',
@@ -1700,6 +1804,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
     };
     const marqueeWords = ['Full-Stack', 'Next.js', 'TypeScript', 'Node.js', 'Spring Boot', 'FastAPI', 'Python', 'Computer Vision', 'PyTorch', 'LLMs', 'PostgreSQL', 'Docker', 'GitHub Actions', 'Security', 'Accessibility'];
 
+    Object.assign(he, {tryHere: '▶ לנסות כאן', mekorTag: 'בינה מלאכותית · RAG · ללימודים', mekorDesc: 'מעלים את חומרי הקורס ושואלים במילים פשוטות. כל תשובה נבנית רק מהחומרים שלך ומפנה לקובץ ולעמוד המדויקים, עם חיפוש שמבין עברית, תרגול ושימוש מלא גם בלי רשת.', mekorAlt: 'Mekor עונה על שאלה עם עמוד המקור', boardTag: 'זמן אמת · Supabase · PWA', boardDesc: 'לוח משימות שיתופי בסגנון קנבן לכל הצוות. גוררים כרטיסים בעכבר, במגע או בעט, מזמינים בקישור עם הרשאות של בעלים, עורכים או צופים, וכל שינוי מופיע מיד אצל כולם.', boardAlt: 'לוח הקנבן של Boardly עם פתקים', negiTag: 'נגישות · תקן 5568 · WCAG', negiDesc: 'מדביקים כתובת אתר או HTML ומקבלים דוח בעברית לפי תקן הנגישות הישראלי: 24 כללי WCAG 2.0 AA, בדיקת ניגודיות על העמוד עצמו וקוד לפני ואחרי לכל תיקון.', negiAlt: 'דוח הנגישות של Negishon עם ליקויים לתיקון', saliTag: 'נתוני מחירים · מפות · PWA', saliDesc: 'בונים רשימת קניות פעם אחת ורואים איזה סופר קרוב נותן את הסל הכי זול. משווה 45 סניפים של 5 רשתות על המפה, לפי מרחק, עם היסטוריית מחירים של 30 יום לכל מוצר.', saliAlt: 'Sali משווה סל קניות בין סופרים', busTag: 'נתונים חיים · תחבורה ציבורית · PWA', busDesc: 'מתי האוטובוס באמת מגיע? Busly קורא את ה-GPS החי של האוטובוס מהמידע הפתוח של משרד התחבורה, אומר בדיוק מתי לצאת לפי זמן ההליכה שלך ועובד לפי לוח הזמנים גם בלי רשת.', busAlt: 'Busly מציג זמני הגעה חיים של אוטובוסים', jobTag: 'חיפוש עבודה · Gemini · PWA', jobDesc: 'כל חיפוש משרת הסטודנט במקום אחד: חיפוש מוכן ב-6 אתרי דרושים, מעקב אחרי כל הגשה מהשמירה ועד ההצעה, ומכתבים והודעות שנכתבים מתבניות או עם Gemini.', jobAlt: 'חיפוש המשרות ומעקב ההגשות של Jobly', keepTag: 'זיהוי טקסט · קבלות · PWA', keepDesc: 'מצלמים קבלה ו-Keeply קורא את שם החנות, התאריך והסכום בעברית או באנגלית, שומר אותה בטלפון ומוסיף תזכורת ביומן לפני שהאחריות נגמרת.', keepAlt: 'Keeply שומר קבלות ותעודות אחריות'});
     const en = {};
     document.querySelectorAll('[data-i18n]').forEach(el => en[el.dataset.i18n] = el.textContent);
     document.querySelectorAll('[data-i18n-html]').forEach(el => en[el.dataset.i18nHtml] = el.innerHTML);
@@ -2246,6 +2351,26 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
       runDemo(b.dataset.demo);
     }));
     document.getElementById('termClose').addEventListener('click', () => termDialog.close());
+
+    // "Try it here": the real live site, running inside the page in a phone frame
+    const TRY = {mekor: { name: '📚 Mekor', tip: { en: 'Tip: open the sample course on the home screen and ask a question.', he: 'טיפ: פותחים את קורס הדוגמה בדף הבית ושואלים שאלה.' } }, boardly: { name: '📋 Boardly', tip: { en: 'Tip: open the demo board and drag a card between columns.', he: 'טיפ: פותחים את לוח הדוגמה וגוררים כרטיס בין העמודות.' } }, negishon: { name: '♿ Negishon', tip: { en: 'Tip: run the demo check to see a full report.', he: 'טיפ: מריצים את בדיקת הדוגמה ורואים דוח מלא.' } }, sali: { name: '🛒 Sali', tip: { en: 'Tip: load the sample list and compare the basket.', he: 'טיפ: טוענים את רשימת הדוגמה ומשווים את הסל.' } }, busly: { name: '🚌 Busly', tip: { en: 'Tip: open the demo stop to see buses arriving.', he: 'טיפ: פותחים את תחנת הדוגמה ורואים אוטובוסים מגיעים.' } }, jobly: { name: '💼 Jobly', tip: { en: 'Tip: tap a job site to start a ready search, then save an application.', he: 'טיפ: לוחצים על אתר דרושים לחיפוש מוכן, ואז שומרים הגשה.' } }, keeply: { name: '🛡️ Keeply', tip: { en: 'Tip: load the sample receipts to see warranties and reminders.', he: 'טיפ: טוענים את קבלות הדוגמה ורואים אחריות ותזכורות.' } }};
+    let tryOn = false;
+    function openTry(key, opener) {
+      const d = TRY[key], L = lang === 'he' ? 'he' : 'en', url = 'https://noyaadivi.github.io/' + key + '/';
+      demoRun++; demoKey = null; demoOpener = opener; tryOn = true;
+      try { localStorage.setItem(key + ':lang', L); } catch (e) {}
+      termDialog.classList.add('try-mode');
+      document.getElementById('demoTitle').textContent = d.name;
+      document.getElementById('demoSub').textContent = L === 'he' ? 'האתר האמיתי, רץ כאן בתוך העמוד. כל כפתור עובד.' : 'The real site, running right here. Every button works.';
+      document.getElementById('demoNote').textContent = d.tip[L];
+      demoStage.innerHTML = `<div class="try-wrap"><div class="try-phone"><div class="try-load" aria-hidden="true"><span></span></div><iframe src="${url}" title="${d.name.replace(/^\S+\s/, '')}" allow="geolocation; clipboard-write; camera"></iframe></div></div><div class="try-actions"><a class="btn btn-main btn-sm" href="${url}" target="_blank" rel="noopener">${L === 'he' ? '🌐 לאתר המלא' : '🌐 Open full site'}</a><a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/${key}" target="_blank" rel="noopener">${L === 'he' ? '🐙 קוד' : '🐙 Code'}</a></div>`;
+      const fr = demoStage.querySelector('iframe');
+      fr.addEventListener('load', () => fr.closest('.try-phone').classList.add('loaded'), { once: true });
+      if (termDialog.showModal) { if (!termDialog.open) termDialog.showModal(); } else termDialog.setAttribute('open', '');
+    }
+    document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => openTry(b.dataset.try, b)));
+    termDialog.addEventListener('close', () => { if (termDialog.open) return; if (tryOn) { tryOn = false; demoStage.innerHTML = ''; } termDialog.classList.remove('try-mode'); });
+    document.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', () => { tryOn = false; termDialog.classList.remove('try-mode'); }, true));
     termDialog.addEventListener('click', e => { if (e.target === termDialog) termDialog.close(); });
     termDialog.addEventListener('close', () => { if (termDialog.open) return; demoRun++; if (demoOpener) demoOpener.focus(); });
 

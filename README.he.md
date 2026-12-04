@@ -31,7 +31,7 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><a href="#s1"><b>🚀 16</b></a><br><sub>פרויקטים באתר</sub></td>
+    <td align="center" width="25%"><a href="#s1"><b>🚀 23</b></a><br><sub>פרויקטים באתר</sub></td>
     <td align="center" width="25%"><a href="https://noyaadivi.github.io/noya-website"><b>🌍 HE · EN</b></a><br><sub>דו־לשוני עם RTL</sub></td>
     <td align="center" width="25%"><a href="https://noyaadivi.github.io/noya-website"><b>🌙 Dark</b></a><br><sub>מצב כהה</sub></td>
     <td align="center" width="25%"><a href="index.html"><b>📄 1</b></a><br><sub>קובץ אחד, בלי build</sub></td>
@@ -47,6 +47,13 @@
 - 🎧 **[Kashuv](https://github.com/NoyaAdivi/kashuv)** - תמלול זום חי, עזרה להתרכז וסיכומים, הכל במחשב שלך · [לאתר](https://noyaadivi.github.io/kashuv/)
 - 🍽️ **[Okeat Lens](https://github.com/NoyaAdivi/okeat-lens)** - מזהה מנה מתמונה ומראה מה אפשר לאכול · [לאתר](https://noyaadivi.github.io/okeat-lens/)
 - 🔐 **[LeakLens](https://github.com/NoyaAdivi/LeakLens)** - חוזק סיסמאות, בדיקת דליפות וסיסמאות בטוחות · [לאתר](https://noyaadivi.github.io/LeakLens/)
+- 📚 **[Mekor](https://github.com/NoyaAdivi/mekor)** - תשובות מחומרי הקורס שלך, עם עמוד המקור המדויק · [לאתר](https://noyaadivi.github.io/mekor/)
+- 📋 **[Boardly](https://github.com/NoyaAdivi/boardly)** - לוח משימות שיתופי שמתעדכן בזמן אמת לכל הצוות · [לאתר](https://noyaadivi.github.io/boardly/)
+- ♿ **[Negishon](https://github.com/NoyaAdivi/negishon)** - בודק נגישות עם דוח בעברית לפי התקן הישראלי · [לאתר](https://noyaadivi.github.io/negishon/)
+- 🛒 **[Sali](https://github.com/NoyaAdivi/sali)** - מוצא את סל הקניות הכי זול בסופרים שלידך · [לאתר](https://noyaadivi.github.io/sali/)
+- 🚌 **[Busly](https://github.com/NoyaAdivi/busly)** - מתי האוטובוס באמת מגיע, לפי ה-GPS החי שלו · [לאתר](https://noyaadivi.github.io/busly/)
+- 💼 **[Jobly](https://github.com/NoyaAdivi/jobly)** - חיפוש משרת סטודנט, מעקב הגשות ועזרה בכתיבה · [לאתר](https://noyaadivi.github.io/jobly/)
+- 🛡️ **[Keeply](https://github.com/NoyaAdivi/keeply)** - מצלמים קבלות ומקבלים תזכורת לפני שהאחריות נגמרת · [לאתר](https://noyaadivi.github.io/keeply/)
 - 🏡 **[Nestly](https://github.com/NoyaAdivi/nestly)** - משימות הבית ורשימת קניות אחת לכל המשפחה · [לאתר](https://noyaadivi.github.io/nestly/)
 - 🔔 **[Nudgy](https://github.com/NoyaAdivi/nudgy-bot)** - בוט טלגרם שמזכיר מועדי הגשה
 - 🌸 **[FocusBloom](https://github.com/NoyaAdivi/FocusBloom)** - תוסף כרום שחוסם אתרים מסיחים בזמן לימודים
