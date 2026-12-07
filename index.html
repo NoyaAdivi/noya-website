@@ -1012,6 +1012,16 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
       #mainNav #navLinks .navbar-nav{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); margin:0!important }
     }
     #mainNav .nav-link,#mainNav .nav-link:hover{ transform:none!important }
+  
+    /* footer: one soft, centered card */
+    footer{ padding:1.5rem 0 2rem!important }
+    footer .foot-card{ display:flex; flex-direction:column; align-items:center; gap:10px; max-width:560px; margin:0 auto; padding:18px 24px; border-radius:22px; background:color-mix(in srgb,var(--card,#fff) 80%,transparent); border:1.5px solid color-mix(in srgb,var(--accent) 14%,transparent); text-align:center }
+    footer .foot-row{ display:inline-flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px }
+    footer .foot-small{ font-size:.88rem; font-weight:500; color:var(--ink-soft) }
+    footer .foot-dot{ opacity:.5 }
+    footer button.linklike{ color:var(--ink-soft)!important; font-weight:600!important; text-decoration:none!important; border-bottom:1.5px solid color-mix(in srgb,var(--accent) 35%,transparent)!important; padding:0 0 1px!important }
+    footer button.linklike:hover{ color:var(--accent)!important }
+    @media (max-width:767px){ footer{ padding-bottom:5.5rem!important } }
   </style>
 </head>
 <body>
@@ -1679,9 +1689,9 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
   </main>
 
   <footer>
-    <div class="container d-flex flex-wrap justify-content-between gap-2">
-      <span class="d-inline-flex align-items-center gap-2 flex-wrap"><span class="built-by" style="margin:0"><span class="bb-en">Built by</span><span class="bb-he">נבנה על ידי</span> <a href="https://www.linkedin.com/in/noya-adivi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg><span class="bb-en">Noya Adivi</span><span class="bb-he">נויה אדיבי</span></a></span> · <span data-i18n="madeWith">Made with 💙 and Bootstrap</span></span>
-      <button type="button" class="linklike" data-bs-toggle="modal" data-bs-target="#a11yStatement" data-i18n="statementLink">Accessibility statement</button>
+    <div class="container foot-card">
+      <span class="foot-row"><span class="built-by" style="margin:0"><span class="bb-en">Built by</span><span class="bb-he">נבנה על ידי</span> <a href="https://www.linkedin.com/in/noya-adivi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg><span class="bb-en">Noya Adivi</span><span class="bb-he">נויה אדיבי</span></a></span></span>
+      <span class="foot-row foot-small"><span data-i18n="madeWith">Made with 💙 and Bootstrap</span><span class="foot-dot" aria-hidden="true">·</span><button type="button" class="linklike" data-bs-toggle="modal" data-bs-target="#a11yStatement" data-i18n="statementLink">Accessibility statement</button></span>
     </div>
   </footer>
 
