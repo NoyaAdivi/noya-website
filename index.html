@@ -1005,7 +1005,14 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
 :where(img,video){height:auto}
 :where(h1,h2,h3,h4,p,li,a,span,td,th,label,button){overflow-wrap:break-word}
 @media (pointer:coarse){input,select,textarea{font-size:max(16px,1em)}}
-</style>
+
+    /* the menu: always in the middle of the top bar, and it never moves */
+    @media (min-width:992px){
+      #mainNav .container{ position:relative }
+      #mainNav #navLinks .navbar-nav{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); margin:0!important }
+    }
+    #mainNav .nav-link,#mainNav .nav-link:hover{ transform:none!important }
+  </style>
 </head>
 <body>
   <a href="#main" class="skip-link" data-i18n="skip">Skip to main content</a>
