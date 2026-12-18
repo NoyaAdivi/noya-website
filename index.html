@@ -1031,7 +1031,9 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
 /* ---------- In the news: Kan 11 + Israel Hayom ---------- */
 .press-card-2{margin-top:clamp(1.4rem,3vw,2.2rem)}
 .press-duo{margin-top:clamp(1.4rem,3vw,2.2rem)}
-.press-half .press-shot img{aspect-ratio:2.15/1;object-fit:cover;object-position:top center}
+.press-half .press-float{display:flex;flex-direction:column}
+.press-half .press-shot{flex:1;display:flex;flex-direction:column}
+.press-half .press-shot img{flex:1;min-height:0;object-fit:contain;object-position:center;background:#fff}
 .press-half > .row{flex:1}
 .press-half > .row > .col-12:last-child{display:flex;flex-direction:column}
 .press-half > .row > .col-12:last-child > .d-flex{margin-top:auto}
