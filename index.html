@@ -163,7 +163,7 @@
 
     /* ---------- Hero ---------- */
     .hero {
-      min-height: calc(100vh - 3.4rem); min-height: calc(100svh - 3.4rem); display: flex; align-items: center; position: relative; padding: 76px 0 2.6rem;
+      min-height: clamp(32rem, 78vh, 42rem); min-height: clamp(32rem, 78svh, 42rem); display: flex; align-items: center; position: relative; padding: 76px 0 2.6rem;
     }
     .hero-meta { color: var(--ink-soft); font-weight: 700; font-size: .95rem; }
     .hero-meta .live-dot {
@@ -172,7 +172,7 @@
     }
     @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(111,209,166,.6); } 50% { box-shadow: 0 0 0 .45rem rgba(111,209,166,0); } }
 
-    .name-wrap { position: relative; width: 100%; height: clamp(140px, min(21vw, 31vh), 320px); }
+    .name-wrap { position: relative; width: 100%; height: clamp(130px, min(16vw, 25vh), 250px); }
     #nameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
     .hero-name {
       font-weight: 900; line-height: .95; margin: 0;
@@ -968,6 +968,7 @@
     .mini .project .links { flex-wrap: wrap; }
     @media (max-width: 1399.98px) { .mini .project .links:has(> :nth-child(3)) { gap: .25rem; } .mini .project .links:has(> :nth-child(3)) .btn { font-size: .7rem; padding: .22rem .42rem; gap: .2rem; } }
     .mini .featured-badge { display: none; }
+    .project-col:not(.flag) .project .links { min-height: 3.75rem; align-content: flex-end; }
     #projectGrid { --bs-gutter-y: 1.25rem; }
     @media (max-width: 575.98px) { .mini .project .links .btn { padding: .2rem .45rem; } }
 
@@ -1064,7 +1065,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
 .press-half > .row > .col-12:last-child > .d-flex{margin-top:auto}
 .press-half{display:flex;flex-direction:column}
 .press-half{width:100%}
-.press-half .press-float{max-width:34rem;margin-inline:auto}
+.press-half .press-float{max-width:26rem;margin-inline:auto}.press-duo{max-width:1080px;margin-inline:auto}
 .press-half .press-head{font-size:clamp(1.3rem,2vw,1.6rem)}
 .press-video,html[dir="rtl"] .press-video,.press-video:hover{transform:none!important;background:#000}
 .press-video::after{display:none}
@@ -1223,6 +1224,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                   <li data-i18n="okD3">Imported data stays labeled and never counts as community-verified.</li>
                 </ul></div></div></details>
                     <div class="links">
+                      <button type="button" class="btn btn-soft btn-sm btn-demo" data-try="okeat" data-try-url="https://okeat.vercel.app/" data-i18n="tryHere">▶ Try it here</button>
                       <a class="btn btn-main btn-sm" href="https://okeat.vercel.app" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a>
                       <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/Okeat" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a>
                       <a class="btn btn-soft btn-sm" href="#press" data-i18n="mako">📺 In the news</a>
@@ -1281,7 +1283,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                 <h3><a class="proj-link" href="https://evenly-app.up.railway.app" target="_blank" rel="noopener">🧾 Evenly</a></h3>
                 <p data-i18n="evenDesc">Split any bill: scan the receipt, split per dish, equally or by people, and share a group link where everyone taps their own items. Tested on every push, packed in Docker and deployed to the cloud by GitHub Actions.</p>
                 <div><span class="chip c-blue">Node.js</span><span class="chip c-lav">Docker</span><span class="chip c-mint">GitHub Actions</span><span class="chip c-peach">Railway</span></div>
-                <div class="links"><a class="btn btn-main btn-sm" href="https://evenly-app.up.railway.app" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a> <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/evenly" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a></div>
+                <div class="links"><button type="button" class="btn btn-soft btn-sm btn-demo" data-try="evenly" data-try-url="https://evenly-app.up.railway.app/" data-i18n="tryHere">▶ Try it here</button><a class="btn btn-main btn-sm" href="https://evenly-app.up.railway.app" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a> <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/evenly" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a></div>
               </div>
             </article>
           </div>
@@ -2495,8 +2497,25 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
     }));
     document.getElementById('termClose').addEventListener('click', () => termDialog.close());
 
+    // Small project cards: same height everywhere on wide screens, so every row lines up
+    (() => {
+      const eq = () => {
+        const cards = [...document.querySelectorAll('.project-col:not(.flag) .project')];
+        cards.forEach(c => c.style.minHeight = '');
+        if (innerWidth < 768) return;
+        const vis = cards.filter(c => c.offsetParent);
+        const max = Math.max(0, ...vis.map(c => c.getBoundingClientRect().height));
+        vis.forEach(c => c.style.minHeight = max + 'px');
+      };
+      let t; const later = () => { clearTimeout(t); t = setTimeout(eq, 150); };
+      addEventListener('resize', later); addEventListener('load', eq);
+      document.fonts && document.fonts.ready.then(eq);
+      new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class'] });
+      const g = document.getElementById('projectGrid'); if (g) new MutationObserver(later).observe(g, { attributes: true, subtree: true, attributeFilter: ['class', 'hidden', 'style'] });
+      eq();
+    })();
     // "Try it here": the real live site, running inside the page in a phone frame
-    const TRY = {divistay: { name: '🏨 DiviStay', tip: { en: 'Tip: the first load can take about 30 seconds while the free server wakes up.', he: 'טיפ: הטעינה הראשונה יכולה לקחת כ-30 שניות, עד שהשרת החינמי מתעורר.' } }, mekor: { name: '📚 Mekor', tip: { en: 'Tip: open the sample course on the home screen and ask a question.', he: 'טיפ: פותחים את קורס הדוגמה בדף הבית ושואלים שאלה.' } }, boardly: { name: '📋 Boardly', tip: { en: 'Tip: open the demo board and drag a card between columns.', he: 'טיפ: פותחים את לוח הדוגמה וגוררים כרטיס בין העמודות.' } }, negishon: { name: '♿ Negishon', tip: { en: 'Tip: run the demo check to see a full report.', he: 'טיפ: מריצים את בדיקת הדוגמה ורואים דוח מלא.' } }, sali: { name: '🛒 Sali', tip: { en: 'Tip: load the sample list and compare the basket.', he: 'טיפ: טוענים את רשימת הדוגמה ומשווים את הסל.' } }, busly: { name: '🚌 Busly', tip: { en: 'Tip: open the demo stop to see buses arriving.', he: 'טיפ: פותחים את תחנת הדוגמה ורואים אוטובוסים מגיעים.' } }, jobly: { name: '💼 Jobly', tip: { en: 'Tip: tap a job site to start a ready search, then save an application.', he: 'טיפ: לוחצים על אתר דרושים לחיפוש מוכן, ואז שומרים הגשה.' } }, keeply: { name: '🛡️ Keeply', tip: { en: 'Tip: load the sample receipts to see warranties and reminders.', he: 'טיפ: טוענים את קבלות הדוגמה ורואים אחריות ותזכורות.' } }};
+    const TRY = {okeat: { name: '🗺️ Okeat', tip: { en: 'Tip: pick a diet filter and tap a place on the map.', he: 'טיפ: בוחרים סינון תזונתי ולוחצים על מקום במפה.' } }, evenly: { name: '🧾 Evenly', tip: { en: 'Tip: add a few items and people and watch the split add up exactly.', he: 'טיפ: מוסיפים כמה פריטים ואנשים ורואים איך החלוקה מסתכמת בדיוק.' } }, divistay: { name: '🏨 DiviStay', tip: { en: 'Tip: the first load can take about 30 seconds while the free server wakes up.', he: 'טיפ: הטעינה הראשונה יכולה לקחת כ-30 שניות, עד שהשרת החינמי מתעורר.' } }, mekor: { name: '📚 Mekor', tip: { en: 'Tip: open the sample course on the home screen and ask a question.', he: 'טיפ: פותחים את קורס הדוגמה בדף הבית ושואלים שאלה.' } }, boardly: { name: '📋 Boardly', tip: { en: 'Tip: open the demo board and drag a card between columns.', he: 'טיפ: פותחים את לוח הדוגמה וגוררים כרטיס בין העמודות.' } }, negishon: { name: '♿ Negishon', tip: { en: 'Tip: run the demo check to see a full report.', he: 'טיפ: מריצים את בדיקת הדוגמה ורואים דוח מלא.' } }, sali: { name: '🛒 Sali', tip: { en: 'Tip: load the sample list and compare the basket.', he: 'טיפ: טוענים את רשימת הדוגמה ומשווים את הסל.' } }, busly: { name: '🚌 Busly', tip: { en: 'Tip: open the demo stop to see buses arriving.', he: 'טיפ: פותחים את תחנת הדוגמה ורואים אוטובוסים מגיעים.' } }, jobly: { name: '💼 Jobly', tip: { en: 'Tip: tap a job site to start a ready search, then save an application.', he: 'טיפ: לוחצים על אתר דרושים לחיפוש מוכן, ואז שומרים הגשה.' } }, keeply: { name: '🛡️ Keeply', tip: { en: 'Tip: load the sample receipts to see warranties and reminders.', he: 'טיפ: טוענים את קבלות הדוגמה ורואים אחריות ותזכורות.' } }};
     let tryOn = false;
     function openTry(key, opener) {
       const L = lang === 'he' ? 'he' : 'en', url = (opener && opener.dataset.tryUrl) || 'https://noyaadivi.github.io/' + key + '/';
