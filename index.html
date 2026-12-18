@@ -1031,6 +1031,11 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
 /* ---------- In the news: Kan 11 + Israel Hayom ---------- */
 .press-card-2{margin-top:clamp(1.4rem,3vw,2.2rem)}
 .press-duo{margin-top:clamp(1.4rem,3vw,2.2rem)}
+.press-half .press-shot img{aspect-ratio:2.15/1;object-fit:cover;object-position:top center}
+.press-half > .row{flex:1}
+.press-half > .row > .col-12:last-child{display:flex;flex-direction:column}
+.press-half > .row > .col-12:last-child > .d-flex{margin-top:auto}
+.press-half{display:flex;flex-direction:column}
 .press-half{width:100%}
 .press-half .press-float{max-width:34rem;margin-inline:auto}
 .press-half .press-head{font-size:clamp(1.3rem,2vw,1.6rem)}
@@ -1646,6 +1651,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                     <a class="pstat" href="#projects" data-go-okeat title="See Okeat in my projects" data-i18n-title="pstat2T"><b dir="ltr" data-count="2">0</b><span data-i18n="ihStat2">months to build</span><i class="pstat-go" aria-hidden="true">→</i></a>
                     <a class="pstat" href="https://okeat.vercel.app" target="_blank" rel="noopener" title="Open the Okeat map" data-i18n-title="pstat1T"><b dir="ltr" data-count="3">0</b><span data-i18n="ihStat3">diners verify each fact</span><i class="pstat-go" aria-hidden="true">↗</i></a>
                   </div>
+                  <p class="press-topics"><a href="https://www.israelhayom.co.il/food/food-news/article/22078734" target="_blank" rel="noopener" data-i18n="ihChip1">📰 Article</a><a href="#projects" data-go-okeat data-i18n="pressChip2">🗺️ Okeat</a><a href="https://okeat.vercel.app" target="_blank" rel="noopener" data-i18n="ihChip3">🤝 Community verified</a></p>
                   <blockquote class="press-quote">
                     <p data-i18n="ihQuote">I built Okeat to solve a problem that bothered me. What matters to me now is that a community grows around it.</p>
                     <cite class="press-cite" data-i18n="ihCite">Noya, in Israel Hayom</cite>
@@ -1888,7 +1894,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
     /* ---------------- Translations ---------------- */
     const he = {
       skip: 'דילוג לתוכן הראשי', nowBuilding: 'באוויר', hintTouch: '✨ געו בשם שלי', themeAria: 'החלפת מצב כהה', menuAria: 'פתיחת תפריט', scrollAria: 'גלילה למטה',
-      pstat1: 'מקומות על המפה', pstat1T: 'לפתיחת המפה של Okeat', pstat2T: 'ל-Okeat בפרויקטים שלי', pstat3T: 'עליי', pstat2: 'סוגי תזונה', pstat3: 'מפתחת, בלי צוות', pressRibbon: 'כתבה מומלצת', pressTopicsAria: 'נושאי הכתבה', pressOpen: 'לפתיחת הכתבה ↗', pressChip1: '🎙️ ראיון', pressChip2: '🗺️ Okeat', pressChip3: '🤖 מפתחים בעידן ה-AI', navPress: 'בתקשורת', pressBtn: 'טלוויזיה וכתבות', termDemo: '⚡ הדגמה', pressPill: 'ראיון עליי ועל Okeat', pressPillCta: 'לקריאה', pressEyebrow: 'כאן 11, mako וישראל היום', pressTitle: 'עליי בתקשורת 📺📰', pmKanKind: '📺 ראיון חי בטלוויזיה', pmKanAria: 'קטע מהראיון של נויה בכאן 11', pmKanHead: 'בשידור חי באולפן של כאן 11', pmKanSum: 'בתוכנית של שרון ואורי סיפרתי איך נולד Okeat ואיך בניתי אותו לבד, במקביל ללימודים.', pmKanDate: 'דצמבר 2026', pmKanCredit: 'צילום: כאן 11', pmKanWatch: '📺 לצפייה בפרק המלא ↗', pmKanNote: 'שרון ואורי, 17.12.26', ihShotAria: 'פתיחת הכתבה בישראל היום (בכרטיסייה חדשה)', ihRibbon: 'חדשות האוכל', ihDate: '16 בדצמבר 2026', ihSticker: '🗺️ הווייז של המסעדות', ihAlt: 'צילום מסך של כותרת הכתבה בישראל היום על Okeat, מאת אסף גולן, פורסמה ב-16.12.26', ihHead: '״הווייז של המסעדות: האתר הישראלי החדש שיחסוך לכם כאב ראש״', ihSum: 'הכתב אסף גולן כתב על Okeat: איך לא הצלחתי למצוא מסעדה שמתאימה לכל החברים שלי, ובניתי מפה חינמית של כל מקומות האוכל בארץ, שבה הסועדים עצמם מאמתים את המידע.', ihStat1: 'מסעדות', ihStat2: 'חודשים לבנייה', ihStat3: 'סועדים מאמתים כל פרט', ihQuote: 'בניתי את Okeat כדי לתת פתרון לבעיה שהפריעה לי. מה שחשוב לי עכשיו הוא שתיבנה סביב האתר קהילה.', ihCite: 'נויה, בישראל היום', kanShotAria: 'צפייה בפרק המלא באתר כאן (בכרטיסייה חדשה)', kanVideoAria: 'סרטון הראיון בכאן 11', kanRibbon: 'ראיון חי בטלוויזיה', kanDate: '17 בדצמבר 2026', kanSticker: '🔴 בשידור חי', kanAlt: 'נויה מחייכת באולפן כאן 11, עם הכיתוב: נויה אדיבי, סטודנטית למדעי המחשב ב-HIT חולון, מפתחת Okeat', kanOpen: 'לצפייה בפרק ↗', kanHead: 'בשידור חי באולפן כאן 11', kanSum: 'הוזמנתי לתוכנית של שרון ואורי בכאן 11 כדי לספר על Okeat: איך נולד הרעיון, ואיך בניתי אותו לבד במקביל ללימודי מדעי המחשב.', kanChip1: '🎙️ ראיון חי', kanChip3: '👩‍💻 מפתחת עצמאית', pmIhKind: '📰 כתבה', pmIhHead: 'הווייז של המסעדות: האתר הישראלי החדש שיחסוך לכם כאב ראש', pmIhSum: 'כתבה על Okeat: יותר מ-20 אלף מסעדות על מפה אחת, שבניתי לבד בתוך חודשיים במקביל ללימודים. השימוש חינמי, ובשביל לחפש לא צריך להירשם.', pmIhChip2: '🗺️ מפה אחת', pmIhChip3: '⏱️ חודשיים', pmIhRead: '📰 לקריאת הכתבה ↗', pmIhNote: 'הכתבה בעברית', pressSticker: '✨ בחדשות', pressShotAria: 'פתיחת הכתבה במאקו (בכרטיסייה חדשה)', pressAlt: 'צילום מסך של כותרת הכתבה במאקו על נויה ו-Okeat, מאת מיכל דובינסקי, פורסמה ב-27.11.26', pressTag: 'דיגיטל · חדשות', pressDate: '27 בנובמבר 2026', pressHead: 'נויה רוצה לפתור את הבעיה הכי גדולה כשיוצאים למסעדות', pressSum: 'ראיון של העיתונאית מיכל דובינסקי על Okeat, המפה שבניתי למציאת מסעדות שמתאימות לכל ההעדפות התזונתיות, ועל היציאה לשוק העבודה כמפתחת בעידן ה-AI.', pressQuote: 'בניתי מוצר שלפני כמה שנים היה דורש צוות שלם.', pressCite: 'נויה, בראיון', pressRead: '📰 לקריאת הכתבה ↗', pressOkeat: '🗺️ לנסות את Okeat',
+      pstat1: 'מקומות על המפה', pstat1T: 'לפתיחת המפה של Okeat', pstat2T: 'ל-Okeat בפרויקטים שלי', pstat3T: 'עליי', pstat2: 'סוגי תזונה', pstat3: 'מפתחת, בלי צוות', pressRibbon: 'כתבה מומלצת', pressTopicsAria: 'נושאי הכתבה', pressOpen: 'לפתיחת הכתבה ↗', pressChip1: '🎙️ ראיון', pressChip2: '🗺️ Okeat', pressChip3: '🤖 מפתחים בעידן ה-AI', navPress: 'בתקשורת', pressBtn: 'טלוויזיה וכתבות', termDemo: '⚡ הדגמה', pressPill: 'ראיון עליי ועל Okeat', pressPillCta: 'לקריאה', pressEyebrow: 'כאן 11, mako וישראל היום', pressTitle: 'עליי בתקשורת 📺📰', pmKanKind: '📺 ראיון חי בטלוויזיה', pmKanAria: 'קטע מהראיון של נויה בכאן 11', pmKanHead: 'בשידור חי באולפן של כאן 11', pmKanSum: 'בתוכנית של שרון ואורי סיפרתי איך נולד Okeat ואיך בניתי אותו לבד, במקביל ללימודים.', pmKanDate: 'דצמבר 2026', pmKanCredit: 'צילום: כאן 11', pmKanWatch: '📺 לצפייה בפרק המלא ↗', pmKanNote: 'שרון ואורי, 17.12.26', ihShotAria: 'פתיחת הכתבה בישראל היום (בכרטיסייה חדשה)', ihRibbon: 'חדשות האוכל', ihDate: '16 בדצמבר 2026', ihSticker: '🗺️ הווייז של המסעדות', ihAlt: 'צילום מסך של כותרת הכתבה בישראל היום על Okeat, מאת אסף גולן, פורסמה ב-16.12.26', ihHead: '״הווייז של המסעדות: האתר הישראלי החדש שיחסוך לכם כאב ראש״', ihSum: 'הכתב אסף גולן כתב על Okeat: איך לא הצלחתי למצוא מסעדה שמתאימה לכל החברים שלי, ובניתי מפה חינמית של כל מקומות האוכל בארץ, שבה הסועדים עצמם מאמתים את המידע.', ihStat1: 'מסעדות', ihStat2: 'חודשים לבנייה', ihStat3: 'סועדים מאמתים כל פרט', ihQuote: 'בניתי את Okeat כדי לתת פתרון לבעיה שהפריעה לי. מה שחשוב לי עכשיו הוא שתיבנה סביב האתר קהילה.', ihCite: 'נויה, בישראל היום', kanShotAria: 'צפייה בפרק המלא באתר כאן (בכרטיסייה חדשה)', kanVideoAria: 'סרטון הראיון בכאן 11', kanRibbon: 'ראיון חי בטלוויזיה', kanDate: '17 בדצמבר 2026', kanSticker: '🔴 בשידור חי', kanAlt: 'נויה מחייכת באולפן כאן 11, עם הכיתוב: נויה אדיבי, סטודנטית למדעי המחשב ב-HIT חולון, מפתחת Okeat', kanOpen: 'לצפייה בפרק ↗', kanHead: 'בשידור חי באולפן כאן 11', kanSum: 'הוזמנתי לתוכנית של שרון ואורי בכאן 11 כדי לספר על Okeat: איך נולד הרעיון, ואיך בניתי אותו לבד במקביל ללימודי מדעי המחשב.', kanChip1: '🎙️ ראיון חי', kanChip3: '👩‍💻 מפתחת עצמאית', ihChip1: '📰 כתבה', ihChip3: '🤝 אימות של הקהילה', pmIhKind: '📰 כתבה', pmIhHead: 'הווייז של המסעדות: האתר הישראלי החדש שיחסוך לכם כאב ראש', pmIhSum: 'כתבה על Okeat: יותר מ-20 אלף מסעדות על מפה אחת, שבניתי לבד בתוך חודשיים במקביל ללימודים. השימוש חינמי, ובשביל לחפש לא צריך להירשם.', pmIhChip2: '🗺️ מפה אחת', pmIhChip3: '⏱️ חודשיים', pmIhRead: '📰 לקריאת הכתבה ↗', pmIhNote: 'הכתבה בעברית', pressSticker: '✨ בחדשות', pressShotAria: 'פתיחת הכתבה במאקו (בכרטיסייה חדשה)', pressAlt: 'צילום מסך של כותרת הכתבה במאקו על נויה ו-Okeat, מאת מיכל דובינסקי, פורסמה ב-27.11.26', pressTag: 'דיגיטל · חדשות', pressDate: '27 בנובמבר 2026', pressHead: 'נויה רוצה לפתור את הבעיה הכי גדולה כשיוצאים למסעדות', pressSum: 'ראיון של העיתונאית מיכל דובינסקי על Okeat, המפה שבניתי למציאת מסעדות שמתאימות לכל ההעדפות התזונתיות, ועל היציאה לשוק העבודה כמפתחת בעידן ה-AI.', pressQuote: 'בניתי מוצר שלפני כמה שנים היה דורש צוות שלם.', pressCite: 'נויה, בראיון', pressRead: '📰 לקריאת הכתבה ↗', pressOkeat: '🗺️ לנסות את Okeat',
       navProjects: 'פרויקטים', navAbout: 'עליי', navSkills: 'כישורים', navContact: 'יצירת קשר',
       location: 'ישראל · מחפשת משרת סטודנטית ב-SWE או ML', hint: '✨ העבירו את העכבר מעל השם שלי',
       heroLead: 'סטודנטית שנה ג׳ למדעי המחשב ב-HIT, שהופכת רעיונות לתוכנה שלמה ועובדת, ממסד הנתונים ועד העלייה לאוויר.',
@@ -2356,6 +2362,25 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
       const replay = () => { quote.classList.remove('pop'); void quote.offsetWidth; quote.classList.add('pop'); typeQuote(); };
       quote.addEventListener('click', replay);
       quote.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+    })();
+    // Mako + Israel Hayom: line up the same parts at the same height on desktop
+    (() => {
+      const cards = [...document.querySelectorAll('.press-half')]; if (cards.length < 2) return;
+      const parts = ['.press-ribbon', '.press-float', '.press-head', '.press-sum', '.press-stats', '.press-topics', '.press-quote'];
+      const fit = () => {
+        parts.forEach(sel => {
+          const els = cards.map(c => c.querySelector(sel)).filter(Boolean);
+          els.forEach(el => el.style.minHeight = '');
+          if (els.length < 2 || innerWidth < 992) return;
+          const h = Math.max(...els.map(el => el.getBoundingClientRect().height));
+          els.forEach(el => el.style.minHeight = h + 'px');
+        });
+      };
+      let t; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+      addEventListener('resize', later); addEventListener('load', fit);
+      new MutationObserver(later).observe(root, { attributes: true, attributeFilter: ['lang', 'class'] });
+      if (document.fonts) document.fonts.ready.then(fit);
+      fit();
     })();
     // Kan 11 video: always starts from the beginning
     (() => {
