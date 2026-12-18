@@ -1027,6 +1027,33 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
     @media (max-width:767px){ footer{ padding-bottom:5.5rem!important } footer .foot-card{ border-radius:22px } }
   </style>
 <style>/* readable small labels */.links .btn-sm{font-size:14px!important}.press-ribbon-txt,.press-ribbon-date,.pstat{font-size:13px!important}</style>
+<style>
+/* ---------- In the news: Kan 11 + Israel Hayom ---------- */
+.press-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,1.6rem);margin-top:clamp(1rem,2.4vw,1.6rem)}
+.pm-card{position:relative;display:flex;flex-direction:column;gap:.75rem;padding:clamp(1.1rem,2.4vw,1.6rem);border-radius:1.6rem;background:var(--surface);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow-lg);border:1.5px solid var(--border);transition:transform .35s ease,box-shadow .35s ease}
+.pm-card:hover{transform:translateY(-4px)}
+.pm-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.pm-logo{font-family:'Varela Round',sans-serif;font-weight:700;border-radius:999px;padding:.12rem .8rem .18rem;color:#fff;letter-spacing:.01em}
+.pm-kan{background:linear-gradient(135deg,#e2263b,#ff6b6b)}
+.pm-ih{background:linear-gradient(135deg,#1f4fa3,#4f86e8)}
+.pm-kind{font-size:13px;font-weight:700;color:var(--ink-soft);background:linear-gradient(135deg,var(--peach),var(--lavender));border-radius:999px;padding:.2rem .7rem}
+.pm-video{position:relative;border-radius:1.1rem;overflow:hidden;box-shadow:0 .9rem 2rem rgba(79,127,181,.18);background:#1b1f2e;aspect-ratio:16/9}
+.pm-video::before{content:'';position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:linear-gradient(135deg,var(--peach-deep),var(--lavender-deep),var(--sky));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:1}
+.pm-video video{display:block;width:100%;height:100%;object-fit:cover}
+.pm-head{font-size:1.15rem;font-weight:800;color:var(--title);margin:0}
+.pm-sum{margin:0;color:var(--ink)}
+.pm-meta{display:flex;align-items:center;gap:.5rem;margin:0;font-size:13px;color:var(--ink-soft)}
+.pm-quote{position:relative;display:block;text-decoration:none;padding:1.1rem 1.2rem 1.2rem 3.1rem;border-radius:1.1rem;background:linear-gradient(135deg,var(--baby-blue),var(--lavender));color:var(--title);font-weight:800;font-size:1.2rem;line-height:1.45;transition:transform .3s ease}
+[dir="rtl"] .pm-quote{padding:1.1rem 3.1rem 1.2rem 1.2rem}
+.pm-quote:hover{transform:scale(1.015)}
+.pm-q{position:absolute;top:.1rem;inset-inline-start:.8rem;font-size:3.4rem;line-height:1;color:var(--rose);font-family:Georgia,serif}
+.pm-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.pm-chips span{font-size:13px;font-weight:700;color:var(--ink);background:var(--surface-solid);border:1px solid var(--lavender-deep);border-radius:999px;padding:.2rem .7rem}
+:root[data-theme="dark"] .pm-quote{background:linear-gradient(135deg,rgba(127,184,227,.18),rgba(203,188,244,.16))}
+:root[data-theme="dark"] .pm-chips span{background:rgba(255,255,255,.06)}
+@media (max-width:767.98px){.press-more{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pm-card,.pm-quote{transition:none}.pm-card:hover,.pm-quote:hover{transform:none}}
+</style>
 </head>
 <body>
   <a href="#main" class="skip-link" data-i18n="skip">Skip to main content</a>
@@ -1050,7 +1077,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
       <div class="collapse navbar-collapse order-lg-2" id="navLinks">
         <ul class="navbar-nav mx-auto gap-lg-1">
           <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="navProjects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#press" data-i18n="navPress">Article</a></li>
+          <li class="nav-item"><a class="nav-link" href="#press" data-i18n="navPress">In the news</a></li>
           <li class="nav-item"><a class="nav-link" href="#about" data-i18n="navAbout">About</a></li>
           <li class="nav-item"><a class="nav-link" href="#skills" data-i18n="navSkills">Skills</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="navContact">Contact</a></li>
@@ -1074,7 +1101,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
       <p class="lead-hero mb-4"><span data-i18n="iBuild">I build</span> <span class="typed" id="typed" aria-live="off">full-stack web apps</span></p>
       <div class="hero-ctas">
         <a href="#projects" class="hcta hcta-main"><span data-i18n="ctaWork">See my work ↓</span></a>
-        <a href="#press" class="hcta hcta-mako"><span class="mako-logo" aria-hidden="true">mako</span><span data-i18n="pressBtn">Featured article</span></a>
+        <a href="#press" class="hcta hcta-mako"><span class="mako-logo" aria-hidden="true">mako</span><span data-i18n="pressBtn">TV &amp; press</span></a>
         <a href="https://www.linkedin.com/in/noya-adivi/" class="hcta hcta-in" target="_blank" rel="noopener"><span data-i18n="ctaLinkedin">💼 LinkedIn</span></a>
         <a href="https://github.com/NoyaAdivi" class="hcta hcta-gh" target="_blank" rel="noopener"><span data-i18n="ctaGithub">🐙 GitHub</span></a>
       </div>
@@ -1140,7 +1167,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
                     <div class="links">
                       <a class="btn btn-main btn-sm" href="https://okeat.vercel.app" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a>
                       <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/Okeat" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a>
-                      <a class="btn btn-soft btn-sm" href="https://www.mako.co.il/nexter-news/Article-8ef77a1ce2712a1027.htm" target="_blank" rel="noopener" data-i18n="mako">📰 Featured on Mako</a>
+                      <a class="btn btn-soft btn-sm" href="#press" data-i18n="mako">📺 In the news</a>
                     </div>
                   </div>
                 </div>
@@ -1515,8 +1542,8 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
     <section id="press" class="press-sec" aria-labelledby="pressTitle">
       <div class="container">
         <div class="reveal text-center press-intro">
-          <p class="eyebrow" data-i18n="pressEyebrow">As seen on mako</p>
-          <h2 class="section-title" id="pressTitle" data-i18n="pressTitle">Featured on mako 📰</h2>
+          <p class="eyebrow" data-i18n="pressEyebrow">As seen on Kan 11, mako and Israel Hayom</p>
+          <h2 class="section-title" id="pressTitle" data-i18n="pressTitle">In the news 📺📰</h2>
         </div>
         <article class="press-card reveal"><span class="press-glow" aria-hidden="true"></span>
           <div class="press-ribbon"><a class="mako-logo mako-lg" href="https://www.mako.co.il/nexter-news/Article-8ef77a1ce2712a1027.htm" target="_blank" rel="noopener" aria-label="mako (opens the article)" data-i18n-aria="pressShotAria">mako</a><a class="press-ribbon-link" href="https://www.mako.co.il/nexter-news/Article-8ef77a1ce2712a1027.htm" target="_blank" rel="noopener"><span class="press-spark" aria-hidden="true">✨</span><span class="press-ribbon-txt" data-i18n="pressRibbon">Featured story</span><span class="press-dot" aria-hidden="true"></span><span class="press-ribbon-date" data-i18n="pressDate">November 27, 2026</span><span class="press-ribbon-arr" aria-hidden="true">↗</span></a></div>
@@ -1552,6 +1579,36 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
             </div>
           </div>
         </article>
+        <div class="press-more">
+          <article class="pm-card reveal">
+            <div class="pm-top"><span class="pm-logo pm-kan" dir="rtl">כאן 11</span><span class="pm-kind" data-i18n="pmKanKind">📺 Live TV interview</span></div>
+            <div class="pm-video">
+              <video controls preload="none" playsinline poster="assets/press/kan11-poster.jpg" width="1280" height="720" aria-label="A clip from Noya's interview on Kan 11" data-i18n-aria="pmKanAria">
+                <source src="assets/press/kan11-interview.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="pm-head" data-i18n="pmKanHead">Live in the Kan 11 studio</h3>
+            <p class="pm-sum" data-i18n="pmKanSum">On Sharon and Ori's show I talked about how Okeat started, and how I built it on my own while studying.</p>
+            <p class="pm-meta"><span data-i18n="pmKanDate">December 2026</span><span class="press-dot" aria-hidden="true"></span><span data-i18n="pmKanCredit">Footage: Kan 11, in Hebrew</span></p>
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-auto">
+              <a class="btn btn-main btn-sm" href="https://www.kan.org.il/content/kan/kan-actual/p-11288/1131387/" target="_blank" rel="noopener" data-i18n="pmKanWatch">📺 Watch the full episode ↗</a>
+              <span class="press-note small" data-i18n="pmKanNote">Sharon and Ori, 17.12.26</span>
+            </div>
+          </article>
+          <article class="pm-card reveal">
+            <div class="pm-top"><span class="pm-logo pm-ih" dir="rtl">ישראל היום</span><span class="pm-kind" data-i18n="pmIhKind">📰 Article</span></div>
+            <a class="pm-quote" href="https://www.israelhayom.co.il/food/food-news/article/22078734" target="_blank" rel="noopener">
+              <span class="pm-q" aria-hidden="true">“</span>
+              <span class="pm-qt" data-i18n="pmIhHead">The Waze of restaurants: the new Israeli site that will save you a headache</span>
+            </a>
+            <p class="pm-sum" data-i18n="pmIhSum">An article about Okeat: more than 20,000 restaurants on one map, built on my own in two months while studying. It is free, and searching needs no sign-up.</p>
+            <div class="pm-chips"><span dir="ltr">20,000+</span><span data-i18n="pmIhChip2">🗺️ one map</span><span data-i18n="pmIhChip3">⏱️ two months</span></div>
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-auto">
+              <a class="btn btn-main btn-sm" href="https://www.israelhayom.co.il/food/food-news/article/22078734" target="_blank" rel="noopener" data-i18n="pmIhRead">📰 Read the article ↗</a>
+              <span class="press-note small" data-i18n="pmIhNote">Article in Hebrew</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -1780,7 +1837,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
     /* ---------------- Translations ---------------- */
     const he = {
       skip: 'דילוג לתוכן הראשי', nowBuilding: 'באוויר', hintTouch: '✨ געו בשם שלי', themeAria: 'החלפת מצב כהה', menuAria: 'פתיחת תפריט', scrollAria: 'גלילה למטה',
-      pstat1: 'מקומות על המפה', pstat1T: 'לפתיחת המפה של Okeat', pstat2T: 'ל-Okeat בפרויקטים שלי', pstat3T: 'עליי', pstat2: 'סוגי תזונה', pstat3: 'מפתחת, בלי צוות', pressRibbon: 'כתבה מומלצת', pressTopicsAria: 'נושאי הכתבה', pressOpen: 'לפתיחת הכתבה ↗', pressChip1: '🎙️ ראיון', pressChip2: '🗺️ Okeat', pressChip3: '🤖 מפתחים בעידן ה-AI', navPress: 'כתבה', pressBtn: 'כתבה עליי', termDemo: '⚡ הדגמה', pressPill: 'ראיון עליי ועל Okeat', pressPillCta: 'לקריאה', pressEyebrow: 'מה כתבו עליי', pressTitle: 'כתבה עליי במאקו 📰', pressSticker: '✨ בחדשות', pressShotAria: 'פתיחת הכתבה במאקו (בכרטיסייה חדשה)', pressAlt: 'צילום מסך של כותרת הכתבה במאקו על נויה ו-Okeat, מאת מיכל דובינסקי, פורסמה ב-27.11.26', pressTag: 'דיגיטל · חדשות', pressDate: '27 בנובמבר 2026', pressHead: 'נויה רוצה לפתור את הבעיה הכי גדולה כשיוצאים למסעדות', pressSum: 'ראיון של העיתונאית מיכל דובינסקי על Okeat, המפה שבניתי למציאת מסעדות שמתאימות לכל ההעדפות התזונתיות, ועל היציאה לשוק העבודה כמפתחת בעידן ה-AI.', pressQuote: 'בניתי מוצר שלפני כמה שנים היה דורש צוות שלם.', pressCite: 'נויה, בראיון', pressRead: '📰 לקריאת הכתבה ↗', pressOkeat: '🗺️ לנסות את Okeat',
+      pstat1: 'מקומות על המפה', pstat1T: 'לפתיחת המפה של Okeat', pstat2T: 'ל-Okeat בפרויקטים שלי', pstat3T: 'עליי', pstat2: 'סוגי תזונה', pstat3: 'מפתחת, בלי צוות', pressRibbon: 'כתבה מומלצת', pressTopicsAria: 'נושאי הכתבה', pressOpen: 'לפתיחת הכתבה ↗', pressChip1: '🎙️ ראיון', pressChip2: '🗺️ Okeat', pressChip3: '🤖 מפתחים בעידן ה-AI', navPress: 'בתקשורת', pressBtn: 'טלוויזיה וכתבות', termDemo: '⚡ הדגמה', pressPill: 'ראיון עליי ועל Okeat', pressPillCta: 'לקריאה', pressEyebrow: 'כאן 11, mako וישראל היום', pressTitle: 'עליי בתקשורת 📺📰', pmKanKind: '📺 ראיון חי בטלוויזיה', pmKanAria: 'קטע מהראיון של נויה בכאן 11', pmKanHead: 'בשידור חי באולפן של כאן 11', pmKanSum: 'בתוכנית של שרון ואורי סיפרתי איך נולד Okeat ואיך בניתי אותו לבד, במקביל ללימודים.', pmKanDate: 'דצמבר 2026', pmKanCredit: 'צילום: כאן 11', pmKanWatch: '📺 לצפייה בפרק המלא ↗', pmKanNote: 'שרון ואורי, 17.12.26', pmIhKind: '📰 כתבה', pmIhHead: 'הווייז של המסעדות: האתר הישראלי החדש שיחסוך לכם כאב ראש', pmIhSum: 'כתבה על Okeat: יותר מ-20 אלף מסעדות על מפה אחת, שבניתי לבד בתוך חודשיים במקביל ללימודים. השימוש חינמי, ובשביל לחפש לא צריך להירשם.', pmIhChip2: '🗺️ מפה אחת', pmIhChip3: '⏱️ חודשיים', pmIhRead: '📰 לקריאת הכתבה ↗', pmIhNote: 'הכתבה בעברית', pressSticker: '✨ בחדשות', pressShotAria: 'פתיחת הכתבה במאקו (בכרטיסייה חדשה)', pressAlt: 'צילום מסך של כותרת הכתבה במאקו על נויה ו-Okeat, מאת מיכל דובינסקי, פורסמה ב-27.11.26', pressTag: 'דיגיטל · חדשות', pressDate: '27 בנובמבר 2026', pressHead: 'נויה רוצה לפתור את הבעיה הכי גדולה כשיוצאים למסעדות', pressSum: 'ראיון של העיתונאית מיכל דובינסקי על Okeat, המפה שבניתי למציאת מסעדות שמתאימות לכל ההעדפות התזונתיות, ועל היציאה לשוק העבודה כמפתחת בעידן ה-AI.', pressQuote: 'בניתי מוצר שלפני כמה שנים היה דורש צוות שלם.', pressCite: 'נויה, בראיון', pressRead: '📰 לקריאת הכתבה ↗', pressOkeat: '🗺️ לנסות את Okeat',
       navProjects: 'פרויקטים', navAbout: 'עליי', navSkills: 'כישורים', navContact: 'יצירת קשר',
       location: 'ישראל · מחפשת משרת סטודנטית ב-SWE או ML', hint: '✨ העבירו את העכבר מעל השם שלי',
       heroLead: 'סטודנטית שנה ג׳ למדעי המחשב ב-HIT, שהופכת רעיונות לתוכנה שלמה ועובדת, ממסד הנתונים ועד העלייה לאוויר.',
@@ -1789,7 +1846,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x
       filterAria: 'סינון פרויקטים', fAll: 'הכול', fWeb: 'Full-Stack ו-Web', fMl: 'AI ולמידת מכונה', fSys: 'מערכות, DevOps ואבטחה',
       featured: '★ מומלץ', okeatAlt: 'דף הבית והמפה הארצית של Okeat', okeatTag: 'אפליקציית Web מקצה לקצה',
       okeatNote: 'באוויר מנובמבר 2026, והופיע בכתבה במאקו על בניית מוצרים כמפתחת בעידן ה-AI.', okeatDesc: 'מפה דו-לשונית של יותר מ-20,000 מקומות אוכל כשרים, טבעוניים, צמחוניים וללא גלוטן ברחבי ישראל. אימות קהילתי וניהול נאכפים בתוך מסד הנתונים, עם קריאת תעודות כשרות ב-OCR וניווט קולי בעברית.',
-      live: '🌐 לאתר', mako: '📰 כתבה במאקו', code: '🐙 קוד', docs: '📄 מסמכים',
+      live: '🌐 לאתר', mako: '📺 בתקשורת', code: '🐙 קוד', docs: '📄 מסמכים',
       sortTag: 'ראייה ממוחשבת', sortDesc: 'כלי שורת פקודה שמפריד בין מסמכים לתמונות בעזרת CLIP, בלי נתוני אימון ובלי אינטרנט, ומותאם למעבד בעזרת int8 quantization.',
       emoTag: 'עיבוד שפה · צוות של 3', emoDesc: 'מסווג Multinomial Naive Bayes שמימשנו מאפס לזיהוי 6 רגשות. Grid Search ו-oversampling העלו את ה-recall של הרגש הנדיר ביותר מ-0.10 ל-0.55.',
       chatTag: 'רשתות תקשורת', chatDesc: 'צ׳אט מרובה משתמשים עם שרת שמטפל בכל לקוח ב-thread נפרד, לקוחות עם ממשק גרפי והודעות פרטיות, וניתוח של לחיצת היד של TCP ותעבורת SEQ/ACK ב-Wireshark.',
