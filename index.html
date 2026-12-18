@@ -426,6 +426,10 @@
 
     .press-topics { display: flex; flex-wrap: wrap; gap: .2rem 0; margin: 0 0 1.1rem; color: var(--ink-soft); font-weight: 700; font-size: .92rem; }
     .press-sticker { pointer-events: none; }
+    .press-kan .press-float, .press-kan .press-sticker { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .press-kan .press-sticker { transform: rotate(-8deg) !important; }
+    .press-kan .press-shot, .press-kan .press-shot:hover, html[dir="rtl"] .press-kan .press-shot { transform: none !important; }
+    .press-kan .press-shot::after { display: none; }
     a.mako-logo { text-decoration: none; transition: transform .3s ease; }
     a.mako-logo:hover { transform: rotate(-5deg) scale(1.06); color: #fff; }
     /* Tags that jump to the matching skill */
@@ -1191,7 +1195,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
               <div class="row g-0 h-100">
                 <div class="col-12">
                   <div class="cover cover-featured h-100"><a class="cover-link" href="https://okeat.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-                    <img src="assets/projects/okeat-en.jpg?v=5" data-src-he="assets/projects/okeat-he.jpg?v=5" alt="Okeat home page and nationwide map" data-i18n-alt="okeatAlt" loading="lazy" width="1400" height="732">
+                    <img src="assets/projects/okeat-en.jpg?v=6" data-src-he="assets/projects/okeat-he.jpg?v=6" alt="Okeat home page and nationwide map" data-i18n-alt="okeatAlt" loading="lazy" width="1400" height="732">
                     <span class="featured-badge" data-i18n="featured">★ Featured</span>
                   </div>
                 </div>
@@ -1231,7 +1235,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
               <div class="row g-0 h-100">
                 <div class="col-12">
                   <div class="cover cover-featured h-100"><a class="cover-link" href="https://divistay.onrender.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-                    <img src="assets/projects/divistay-en.jpg?v=5" data-src-he="assets/projects/divistay-he.jpg?v=5" alt="DiviStay home page with the group hotel search" data-i18n-alt="divAlt" loading="lazy" width="1400" height="732">
+                    <img src="assets/projects/divistay-en.jpg?v=6" data-src-he="assets/projects/divistay-he.jpg?v=6" alt="DiviStay home page with the group hotel search" data-i18n-alt="divAlt" loading="lazy" width="1400" height="732">
                     <span class="featured-badge" data-i18n="featured">★ Featured</span>
                   </div>
                 </div>
@@ -1253,6 +1257,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                   <li data-i18n="dvD3">Payments are idempotent, so a double click can never charge twice.</li>
                 </ul></div></div></details>
                 <div class="links">
+                  <button type="button" class="btn btn-soft btn-sm btn-demo" data-try="divistay" data-try-url="https://divistay.onrender.com/" data-i18n="tryHere">▶ Try it here</button>
                   <a class="btn btn-main btn-sm" href="https://divistay.onrender.com" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a>
                   <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/DiviStay" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a>
                   <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/DiviStay/blob/main/docs/Software_Requirements_Specification.pdf" target="_blank" rel="noopener" data-i18n="docs">📄 Docs</a>
@@ -1608,7 +1613,6 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                   <p class="press-sum" data-i18n="pressSum">Michal Dubinsky interviewed me about Okeat and starting out as a developer in the AI era.</p>
                   <div class="d-flex flex-wrap align-items-center gap-3">
                     <a class="btn btn-main" href="https://www.mako.co.il/nexter-news/Article-8ef77a1ce2712a1027.htm" target="_blank" rel="noopener" data-i18n="pressRead">📰 Read the article ↗</a>
-                    <span class="press-note small" data-i18n="pressNote">Article in Hebrew</span>
                   </div>
                 </div>
               </div>
@@ -1633,7 +1637,6 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                   <p class="press-sum" data-i18n="ihSum">Asaf Golan wrote about Okeat, the free map of every place to eat in Israel, verified by diners.</p>
                   <div class="d-flex flex-wrap align-items-center gap-3">
                     <a class="btn btn-main" href="https://www.israelhayom.co.il/food/food-news/article/22078734" target="_blank" rel="noopener" data-i18n="pmIhRead">📰 Read the article ↗</a>
-                    <span class="press-note small" data-i18n="pmIhNote">Article in Hebrew</span>
                   </div>
                 </div>
               </div>
@@ -2489,10 +2492,10 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
     document.getElementById('termClose').addEventListener('click', () => termDialog.close());
 
     // "Try it here": the real live site, running inside the page in a phone frame
-    const TRY = {mekor: { name: '📚 Mekor', tip: { en: 'Tip: open the sample course on the home screen and ask a question.', he: 'טיפ: פותחים את קורס הדוגמה בדף הבית ושואלים שאלה.' } }, boardly: { name: '📋 Boardly', tip: { en: 'Tip: open the demo board and drag a card between columns.', he: 'טיפ: פותחים את לוח הדוגמה וגוררים כרטיס בין העמודות.' } }, negishon: { name: '♿ Negishon', tip: { en: 'Tip: run the demo check to see a full report.', he: 'טיפ: מריצים את בדיקת הדוגמה ורואים דוח מלא.' } }, sali: { name: '🛒 Sali', tip: { en: 'Tip: load the sample list and compare the basket.', he: 'טיפ: טוענים את רשימת הדוגמה ומשווים את הסל.' } }, busly: { name: '🚌 Busly', tip: { en: 'Tip: open the demo stop to see buses arriving.', he: 'טיפ: פותחים את תחנת הדוגמה ורואים אוטובוסים מגיעים.' } }, jobly: { name: '💼 Jobly', tip: { en: 'Tip: tap a job site to start a ready search, then save an application.', he: 'טיפ: לוחצים על אתר דרושים לחיפוש מוכן, ואז שומרים הגשה.' } }, keeply: { name: '🛡️ Keeply', tip: { en: 'Tip: load the sample receipts to see warranties and reminders.', he: 'טיפ: טוענים את קבלות הדוגמה ורואים אחריות ותזכורות.' } }};
+    const TRY = {divistay: { name: '🏨 DiviStay', tip: { en: 'Tip: the first load can take about 30 seconds while the free server wakes up.', he: 'טיפ: הטעינה הראשונה יכולה לקחת כ-30 שניות, עד שהשרת החינמי מתעורר.' } }, mekor: { name: '📚 Mekor', tip: { en: 'Tip: open the sample course on the home screen and ask a question.', he: 'טיפ: פותחים את קורס הדוגמה בדף הבית ושואלים שאלה.' } }, boardly: { name: '📋 Boardly', tip: { en: 'Tip: open the demo board and drag a card between columns.', he: 'טיפ: פותחים את לוח הדוגמה וגוררים כרטיס בין העמודות.' } }, negishon: { name: '♿ Negishon', tip: { en: 'Tip: run the demo check to see a full report.', he: 'טיפ: מריצים את בדיקת הדוגמה ורואים דוח מלא.' } }, sali: { name: '🛒 Sali', tip: { en: 'Tip: load the sample list and compare the basket.', he: 'טיפ: טוענים את רשימת הדוגמה ומשווים את הסל.' } }, busly: { name: '🚌 Busly', tip: { en: 'Tip: open the demo stop to see buses arriving.', he: 'טיפ: פותחים את תחנת הדוגמה ורואים אוטובוסים מגיעים.' } }, jobly: { name: '💼 Jobly', tip: { en: 'Tip: tap a job site to start a ready search, then save an application.', he: 'טיפ: לוחצים על אתר דרושים לחיפוש מוכן, ואז שומרים הגשה.' } }, keeply: { name: '🛡️ Keeply', tip: { en: 'Tip: load the sample receipts to see warranties and reminders.', he: 'טיפ: טוענים את קבלות הדוגמה ורואים אחריות ותזכורות.' } }};
     let tryOn = false;
     function openTry(key, opener) {
-      const L = lang === 'he' ? 'he' : 'en', url = 'https://noyaadivi.github.io/' + key + '/';
+      const L = lang === 'he' ? 'he' : 'en', url = (opener && opener.dataset.tryUrl) || 'https://noyaadivi.github.io/' + key + '/';
       const card = opener && opener.closest('.project'), pl = card && card.querySelector('.proj-link');
       const d = TRY[key] || { name: pl ? pl.textContent.trim() : key, tip: { en: 'Tip: this is the real site, every button works.', he: 'טיפ: זה האתר האמיתי, כל כפתור עובד.' } };
       demoRun++; demoKey = null; demoOpener = opener; tryOn = true;
