@@ -880,6 +880,16 @@
     .case ul { padding-inline-start: 1.15rem; }
     .case li { margin-bottom: .4rem; }
     .case .links { margin-top: auto; }
+    .build { margin: .2rem 0 .9rem; border-radius: 1rem; background: linear-gradient(120deg, var(--lavender), var(--baby-blue)); }
+    .build > summary { cursor: pointer; list-style: none; padding: .55rem 1rem; font-weight: 800; color: var(--title); border-radius: 1rem; transition: background .25s ease; }
+    .build > summary::-webkit-details-marker { display: none; }
+    .build > summary::after { content: '▾'; float: inline-end; transition: transform .3s ease; }
+    .build[open] > summary::after { transform: rotate(180deg); }
+    .build > summary:hover { background: rgba(255,255,255,.35); }
+    .build-body { padding: .3rem 1rem 1rem; height: auto; gap: .7rem; font-size: .95rem; animation: buildIn .35s ease; }
+    @keyframes buildIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    :root[data-theme="dark"] .build { background: linear-gradient(120deg, rgba(164,147,224,.2), rgba(127,184,227,.16)); }
+    @media (prefers-reduced-motion: reduce) { .build-body { animation: none; } }
     .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
     .flow span { padding: .35em .8em; border-radius: 50rem; font-size: .82rem; font-weight: 700; color: #44506a; animation: flowPulse 4s ease-in-out infinite; }
     .flow span:nth-of-type(1) { background: var(--baby-blue); }
@@ -1190,11 +1200,22 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                     <div>
                       <span class="chip c-blue">Next.js</span><span class="chip c-lav">TypeScript</span><span class="chip c-mint">Supabase</span><span class="chip c-peach">PostGIS</span><span class="chip c-blue">Mapbox</span><span class="chip c-lav">Tesseract OCR</span>
                     </div>
-                    <p class="small text-body-secondary proj-note" data-i18n="okeatNote">Live since November 2026 and featured in a Mako article about building products as a developer in the AI era.</p>
+                    <p class="small text-body-secondary proj-note" data-i18n="okeatNote">Live since November 2026, featured on Mako, Israel Hayom and a live TV interview on Kan 11.</p>
+<details class="build"><summary data-i18n="buildToggle">🔍 How it's built</summary>
+<div class="case build-body"><div><h4 data-i18n="csProblem">The problem</h4><p data-i18n="okProblem">Information about kosher, vegan and gluten-free places is scattered and goes out of date.</p></div>
+              <div><h4 data-i18n="csFlow">How a claim becomes trusted</h4>
+                <div class="flow"><span data-i18n="okF1">Claim added</span><i aria-hidden="true">→</i><span data-i18n="okF2">Pending</span><i aria-hidden="true">→</i><span data-i18n="okF3">3 confirmations</span><i aria-hidden="true">→</i><span data-i18n="okF4">Verified</span></div></div>
+              <div><h4 data-i18n="csDecisions">Main decisions</h4>
+                <ul>
+                  <li data-i18n="okD1">Rules live in the database: RLS and triggers protect the data even if someone calls the API without the site.</li>
+                  <li data-i18n="okD2">The map loads light points and clusters them, so 20,000 places stay fast.</li>
+                  <li data-i18n="okD3">Imported data stays labeled and never counts as community-verified.</li>
+                </ul></div></div></details>
                     <div class="links">
                       <a class="btn btn-main btn-sm" href="https://okeat.vercel.app" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a>
                       <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/Okeat" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a>
                       <a class="btn btn-soft btn-sm" href="#press" data-i18n="mako">📺 In the news</a>
+                      <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/Okeat/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" data-i18n="csArch">📐 Architecture</a>
                     </div>
                   </div>
                 </div>
@@ -1218,10 +1239,21 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                 <p data-i18n="divDesc">Group hotel booking with payment splitting. Designed in a team of 3 (SRS and UML), then built on my own into a live demo with 18,000+ real hotels. Built with Strategy, Factory and Adapter patterns, an atomic 30-minute room hold and 45 automated tests.</p>
                 <div><span class="chip c-blue">Java</span><span class="chip c-lav">Spring Boot</span><span class="chip c-mint">Design Patterns</span><span class="chip c-peach">UML</span><span class="chip c-blue">Docker</span></div>
                 <p class="small text-body-secondary proj-note" data-i18n="divNote">Demo project: payments, rooms and prices are simulated. The first load can take about 30 seconds.</p>
+<details class="build"><summary data-i18n="buildToggle">🔍 How it's built</summary>
+<div class="case build-body"><div><h4 data-i18n="csProblem">The problem</h4><p data-i18n="dvProblem">In a group booking, one person usually pays for everyone and then has to collect from the others.</p></div>
+              <div><h4 data-i18n="csFlow2">How a booking works</h4>
+                <div class="flow"><span data-i18n="dvF1">30-minute hold</span><i aria-hidden="true">→</i><span data-i18n="dvF2">Split the cost</span><i aria-hidden="true">→</i><span data-i18n="dvF3">Everyone pays</span><i aria-hidden="true">→</i><span data-i18n="dvF4">Confirmed</span></div></div>
+              <div><h4 data-i18n="csDecisions">Main decisions</h4>
+                <ul>
+                  <li data-i18n="dvD1">Room holds are atomic: a test races 32 threads for one room and exactly one wins.</li>
+                  <li data-i18n="dvD2">Money is stored in whole agorot, so every split adds up exactly.</li>
+                  <li data-i18n="dvD3">Payments are idempotent, so a double click can never charge twice.</li>
+                </ul></div></div></details>
                 <div class="links">
                   <a class="btn btn-main btn-sm" href="https://divistay.onrender.com" target="_blank" rel="noopener" data-i18n="live">🌐 Live site</a>
                   <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/DiviStay" target="_blank" rel="noopener" data-i18n="code">🐙 Code</a>
                   <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/DiviStay/blob/main/docs/Software_Requirements_Specification.pdf" target="_blank" rel="noopener" data-i18n="docs">📄 Docs</a>
+                      <a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/DiviStay/blob/main/docs/Software_Architecture_Document.pdf" target="_blank" rel="noopener" data-i18n="csArch">📐 Architecture</a>
                 </div>
                   </div>
                 </div>
@@ -1520,50 +1552,6 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
         </div>
       </div>
     </section>
-
-    <!-- ========== Deep dive ========== -->
-    <section class="pt-0" id="deep" aria-labelledby="deepTitle">
-      <div class="container">
-        <div class="reveal">
-          <p class="eyebrow" data-i18n="deepEyebrow">How it's built</p>
-          <h2 class="section-title" id="deepTitle" data-i18n="deepTitle">Two projects up close 🔍</h2>
-          <p class="section-sub" data-i18n="deepSub">The problem, how it works and the main decisions.</p>
-        </div>
-        <div class="row g-4 mt-1">
-          <div class="col-lg-6 reveal">
-            <article class="glass case">
-              <h3><a class="proj-link" href="https://okeat.vercel.app" target="_blank" rel="noopener">🗺️ Okeat</a></h3>
-              <div><h4 data-i18n="csProblem">The problem</h4><p data-i18n="okProblem">Information about kosher, vegan and gluten-free places is scattered and goes out of date.</p></div>
-              <div><h4 data-i18n="csFlow">How a claim becomes trusted</h4>
-                <div class="flow"><span data-i18n="okF1">Claim added</span><i aria-hidden="true">→</i><span data-i18n="okF2">Pending</span><i aria-hidden="true">→</i><span data-i18n="okF3">3 confirmations</span><i aria-hidden="true">→</i><span data-i18n="okF4">Verified</span></div></div>
-              <div><h4 data-i18n="csDecisions">Main decisions</h4>
-                <ul>
-                  <li data-i18n="okD1">Rules live in the database: RLS and triggers protect the data even if someone calls the API without the site.</li>
-                  <li data-i18n="okD2">The map loads light points and clusters them, so 20,000 places stay fast.</li>
-                  <li data-i18n="okD3">Imported data stays labeled and never counts as community-verified.</li>
-                </ul></div>
-              <div class="links"><a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/Okeat/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" data-i18n="csArch">📐 Architecture</a></div>
-            </article>
-          </div>
-          <div class="col-lg-6 reveal">
-            <article class="glass case">
-              <h3><a class="proj-link" href="https://divistay.onrender.com" target="_blank" rel="noopener">🏨 DiviStay</a></h3>
-              <div><h4 data-i18n="csProblem">The problem</h4><p data-i18n="dvProblem">In a group booking, one person usually pays for everyone and then has to collect from the others.</p></div>
-              <div><h4 data-i18n="csFlow2">How a booking works</h4>
-                <div class="flow"><span data-i18n="dvF1">30-minute hold</span><i aria-hidden="true">→</i><span data-i18n="dvF2">Split the cost</span><i aria-hidden="true">→</i><span data-i18n="dvF3">Everyone pays</span><i aria-hidden="true">→</i><span data-i18n="dvF4">Confirmed</span></div></div>
-              <div><h4 data-i18n="csDecisions">Main decisions</h4>
-                <ul>
-                  <li data-i18n="dvD1">Room holds are atomic: a test races 32 threads for one room and exactly one wins.</li>
-                  <li data-i18n="dvD2">Money is stored in whole agorot, so every split adds up exactly.</li>
-                  <li data-i18n="dvD3">Payments are idempotent, so a double click can never charge twice.</li>
-                </ul></div>
-              <div class="links"><a class="btn btn-soft btn-sm" href="https://github.com/NoyaAdivi/DiviStay/blob/main/docs/Software_Architecture_Document.pdf" target="_blank" rel="noopener" data-i18n="csArch">📐 Architecture</a></div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
 
     <!-- ========== Press ========== -->
     <section id="press" class="press-sec" aria-labelledby="pressTitle">
@@ -1885,7 +1873,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
       projEyebrow: 'עבודות נבחרות', projTitle: 'פרויקטים 🚀', projSub: 'מוצרי פול-סטאק, בינה מלאכותית, אבטחת מידע ו-DevOps, מסודרים מהמשמעותי ביותר.', moreShow: 'להצגת כל 24 הפרויקטים', moreHide: 'להצגת פחות', demo: '🌐 לדמו החי',
       filterAria: 'סינון פרויקטים', fAll: 'הכול', fWeb: 'Full-Stack ו-Web', fMl: 'AI ולמידת מכונה', fSys: 'מערכות, DevOps ואבטחה',
       featured: '★ מומלץ', okeatAlt: 'דף הבית והמפה הארצית של Okeat', okeatTag: 'אפליקציית Web מקצה לקצה',
-      okeatNote: 'באוויר מנובמבר 2026, והופיע בכתבה במאקו על בניית מוצרים כמפתחת בעידן ה-AI.', okeatDesc: 'מפה דו-לשונית של יותר מ-20,000 מקומות אוכל כשרים, טבעוניים, צמחוניים וללא גלוטן ברחבי ישראל. אימות קהילתי וניהול נאכפים בתוך מסד הנתונים, עם קריאת תעודות כשרות ב-OCR וניווט קולי בעברית.',
+      okeatNote: 'באוויר מנובמבר 2026, והופיע במאקו, בישראל היום ובראיון חי בכאן 11.', buildToggle: '🔍 איך זה בנוי', okeatDesc: 'מפה דו-לשונית של יותר מ-20,000 מקומות אוכל כשרים, טבעוניים, צמחוניים וללא גלוטן ברחבי ישראל. אימות קהילתי וניהול נאכפים בתוך מסד הנתונים, עם קריאת תעודות כשרות ב-OCR וניווט קולי בעברית.',
       live: '🌐 לאתר', mako: '📺 בתקשורת', code: '🐙 קוד', docs: '📄 מסמכים',
       sortTag: 'ראייה ממוחשבת', sortDesc: 'כלי שורת פקודה שמפריד בין מסמכים לתמונות בעזרת CLIP, בלי נתוני אימון ובלי אינטרנט, ומותאם למעבד בעזרת int8 quantization.',
       emoTag: 'עיבוד שפה · צוות של 3', emoDesc: 'מסווג Multinomial Naive Bayes שמימשנו מאפס לזיהוי 6 רגשות. Grid Search ו-oversampling העלו את ה-recall של הרגש הנדיר ביותר מ-0.10 ל-0.55.',
