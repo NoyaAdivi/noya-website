@@ -887,7 +887,7 @@
     .case ul { padding-inline-start: 1.15rem; }
     .case li { margin-bottom: .4rem; }
     .case .links { margin-top: auto; }
-    .build { margin: .2rem 0 .9rem; border-radius: 1rem; background: linear-gradient(120deg, var(--lavender), var(--baby-blue)); }
+    .build { margin: .7rem 0 .9rem; border-radius: 1rem; background: linear-gradient(120deg, var(--lavender), var(--baby-blue)); }
     .build > summary { cursor: pointer; list-style: none; padding: .55rem 1rem; font-weight: 800; color: var(--title); border-radius: 1rem; transition: background .25s ease; }
     .build > summary::-webkit-details-marker { display: none; }
     .build > summary::after { content: '▾'; float: inline-end; transition: transform .3s ease; }
@@ -946,6 +946,10 @@
     .flag .cover.cover-featured { height: auto !important; }
     .flag .body { display: flex; flex-direction: column; flex: 1 1 auto; height: auto !important; }
     .flag .body .proj-note { margin: .9rem 0 0; }
+    :root[data-theme="dark"] .proj-note { color: var(--ink-soft) !important; }
+    .flag .body .proj-note { min-height: 3.2em; margin-top: auto !important; padding-top: .9rem; }
+    .flag .body .links { margin-top: 0 !important; }
+    :root[data-theme="dark"] .pill-btn[aria-pressed="true"] { color: #1e2333; }
     .flag .body .links { margin-top: auto; padding-top: 1.25rem; }
     /* show the whole cover image, never crop it */
     .project .cover.cover-img img, .project .cover.cover-featured img { object-fit: contain !important; object-position: center !important; }
