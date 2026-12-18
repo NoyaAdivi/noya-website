@@ -217,6 +217,9 @@
     :root[data-theme="dark"] .links .btn-soft:is([data-i18n="docs"], [data-i18n="report"], [data-i18n="portfolioPdf"], [data-i18n="csArch"]) { --g1: rgba(127,211,176,.2); --g2: rgba(127,184,227,.2); --ink-b: #ccf2e6; --br-b: rgba(140,210,190,.45); }
     :root[data-theme="dark"] .links .btn-soft[data-i18n="colab"] { --g1: rgba(150,150,240,.22); --g2: rgba(127,184,227,.18); --ink-b: #dcdcff; --br-b: rgba(170,175,240,.45); }
     :root[data-theme="dark"] .links .btn-soft { box-shadow: 0 .35rem .9rem rgba(0,0,0,.25); }
+    .press-card .btn-soft { --g1: #dcf5ea; --g2: #e0eefb; --ink-b: #2c6e68; --br-b: #bfe5da; background: linear-gradient(135deg, var(--g1), var(--g2)); color: var(--ink-b); border: 1px solid var(--br-b); box-shadow: 0 .35rem .9rem color-mix(in srgb, var(--br-b) 60%, transparent); }
+    .press-card .btn-soft:hover { background: linear-gradient(135deg, var(--g1), var(--g2)); color: var(--ink-b); filter: saturate(1.25) brightness(1.02); }
+    :root[data-theme="dark"] .press-card .btn-soft { --g1: rgba(127,211,176,.2); --g2: rgba(127,184,227,.2); --ink-b: #ccf2e6; --br-b: rgba(140,210,190,.45); }
 
     .scroll-cue { position: absolute; bottom: .4rem; left: 50%; transform: translateX(-50%); color: var(--ink-soft); font-size: 1.6rem; animation: bob 2s ease-in-out infinite; text-decoration: none; }
     @keyframes bob { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
@@ -1563,7 +1566,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
         <article class="press-card reveal press-kan"><span class="press-glow" aria-hidden="true"></span>
           <div class="press-ribbon"><a class="pm-logo pm-kan press-logo-lg" dir="rtl" href="https://www.kan.org.il/content/kan/kan-actual/p-11288/1131387/" target="_blank" rel="noopener" aria-label="Kan 11 (opens the episode)" data-i18n-aria="kanShotAria">כאן 11</a><a class="press-ribbon-link" href="https://www.kan.org.il/content/kan/kan-actual/p-11288/1131387/" target="_blank" rel="noopener"><span class="press-spark" aria-hidden="true">📺</span><span class="press-ribbon-txt" data-i18n="kanRibbon">Live TV interview</span><span class="press-dot" aria-hidden="true"></span><span class="press-ribbon-date" data-i18n="kanDate">December 17, 2026</span><span class="press-ribbon-arr" aria-hidden="true">↗</span></a></div>
           <div class="row g-4 g-lg-5 align-items-center">
-            <div class="col-lg-6 order-lg-2">
+            <div class="col-lg-7 order-lg-2">
               <div class="press-float">
                 <span class="press-sticker" aria-hidden="true" data-i18n="kanSticker">🔴 Live on air</span>
                 <div class="press-shot press-video">
@@ -1574,7 +1577,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                 </div>
               </div>
             </div>
-            <div class="col-lg-6 order-lg-1">
+            <div class="col-lg-5 order-lg-1">
               <h3 class="press-head" data-i18n="kanHead">Live in the Kan 11 studio</h3>
               <p class="press-sum" data-i18n="kanSum">I was invited to Sharon and Ori's show on Kan 11 to talk about Okeat: how the idea started, and how I built it on my own while studying computer science.</p>
               <div class="d-flex flex-wrap align-items-center gap-3">
@@ -2586,15 +2589,6 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
           { duration: 600 + Math.random() * 250, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => d.remove();
       }
     }, { passive: true });
-    // Soft light that follows the mouse (desktop only)
-    if (matchMedia('(pointer: fine)').matches) {
-      const glow = document.createElement('div'); glow.id = 'glow'; glow.setAttribute('aria-hidden', 'true'); document.body.prepend(glow);
-      let gx = innerWidth / 2, gy = innerHeight / 3, tx = gx, ty = gy, raf = 0;
-      const tick = () => { gx += (tx - gx) * .12; gy += (ty - gy) * .12; glow.style.transform = `translate(${gx}px, ${gy}px)`;
-        raf = Math.abs(tx - gx) + Math.abs(ty - gy) > .5 ? requestAnimationFrame(tick) : 0; };
-      addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || motionOff()) return; tx = e.clientX; ty = e.clientY; glow.classList.add('on'); if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-      document.addEventListener('pointerleave', () => glow.classList.remove('on'));
-    }
     // Theme switch grows as a circle from the button
     function themeSwitch() {
       if (!document.startViewTransition || motionOff()) return toggle('dark');
