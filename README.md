@@ -74,6 +74,7 @@
 - 🌙 **Dark mode** that follows the system setting
 - ♿ **Accessibility menu:** text size, high contrast, readable font and pausing animations (also turns off every playful effect)
 - 📱 **Responsive** from phones to wide screens
+- 📺 **Press section** with the live Kan 11 interview and the Mako and Israel Hayom articles about Okeat
 - ❓ **FAQ by topic**, an **installable app** with its own icon and a friendly [404 page](404.html)
 
 <a name="built-with"></a>
