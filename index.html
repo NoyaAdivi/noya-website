@@ -258,6 +258,7 @@
     section { padding: 6rem 0; }
     .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-weight: 800; font-size: .8rem; color: #7163bb; }
     html[lang="he"] .eyebrow { letter-spacing: .05em; }
+    .at-rest, .at-rest *, .at-rest *::before, .at-rest *::after { animation-play-state: paused !important; }
     html:not([data-theme="dark"]) .na-eye, html:not([data-theme="dark"]) .na-tag { color: #5a4bbf !important; }
     html:not([data-theme="dark"]) .na-sub { color: #56637a !important; opacity: 1 !important; }
     .section-title { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; margin-bottom: 1rem; }
@@ -1584,7 +1585,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
                 <span class="press-sticker" aria-hidden="true" data-i18n="kanSticker">🔴 Live on air</span>
                 <div class="press-shot press-video">
                   <span class="press-bar" aria-hidden="true"><i></i><i></i><i></i><span class="press-url">kan.org.il</span></span>
-                  <video id="kanVideo" controls playsinline preload="metadata" poster="assets/press/kan11-poster.jpg" width="1280" height="720" aria-label="The Kan 11 interview video" data-i18n-aria="kanVideoAria">
+                  <video id="kanVideo" controls playsinline preload="none" poster="assets/press/kan11-poster.jpg" width="1280" height="720" aria-label="The Kan 11 interview video" data-i18n-aria="kanVideoAria">
                     <source src="assets/press/kan11-interview.mp4" type="video/mp4">
                   </video>
                 </div>
@@ -2023,7 +2024,7 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
       const i = Math.floor(t), f = t - i, A = stops[i], B = stops[i + 1];
       return [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, A[2] + (B[2] - A[2]) * f];
     }
-    let glowCanvas = null, gctx = null;
+    let glowCanvas = null, gctx = null, haloCanvas = null, hctx = null, nameSeen = true;
     function buildParticles() {
       if (!ctx) return;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2090,14 +2091,19 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
       gctx.globalAlpha = 1;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // soft halo underneath, then the crisp dots on top
-      ctx.globalAlpha = isDarkNow ? 0.6 : 0.35; ctx.filter = `blur(${6 * dpr}px)`; ctx.drawImage(glowCanvas, 0, 0);
-      ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.drawImage(glowCanvas, 0, 0);
+      // soft halo underneath (a tiny copy stretched back up, much lighter than a blur filter), then the crisp dots on top
+      if (!haloCanvas) { haloCanvas = document.createElement('canvas'); hctx = haloCanvas.getContext('2d'); }
+      const hw = Math.max(1, Math.round(cw / 7)), hh = Math.max(1, Math.round(ch / 7));
+      if (haloCanvas.width !== hw || haloCanvas.height !== hh) { haloCanvas.width = hw; haloCanvas.height = hh; }
+      hctx.clearRect(0, 0, hw, hh); hctx.imageSmoothingQuality = 'high'; hctx.drawImage(glowCanvas, 0, 0, hw, hh);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.globalAlpha = isDarkNow ? 0.6 : 0.35; ctx.drawImage(haloCanvas, 0, 0, canvas.width, canvas.height);
+      ctx.globalAlpha = 1; ctx.drawImage(glowCanvas, 0, 0);
     }
-    function draw(time) { paint(time || 0, false); rafId = requestAnimationFrame(draw); }
+    function draw(time) { rafId = null; if (!nameSeen) return; paint(time || 0, false); rafId = requestAnimationFrame(draw); }
     function drawStatic() { for (const p of particles) { p.x = p.hx; p.y = p.hy; } paint(0, true); }
     function startCanvas() {
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(rafId); rafId = null;
       const contrast = root.classList.contains('a11y-contrast');
       if (!ctx || motionOff() || contrast) { wrap.parentElement.classList.remove('canvas-on'); wrap.parentElement.classList.add('canvas-off'); return; }
       wrap.parentElement.classList.add('canvas-on'); wrap.parentElement.classList.remove('canvas-off');
@@ -2114,6 +2120,13 @@ a.press-logo-lg:hover{transform:rotate(-5deg) scale(1.06);color:#fff}
       setMouse(e.clientX, e.clientY);
       for (const p of particles) { p.vx += (Math.random() - .5) * 30; p.vy += (Math.random() - .5) * 30; }
     });
+    // no drawing while the name is scrolled out of view, and moving decorations rest off screen too
+    new IntersectionObserver(([e]) => {
+      nameSeen = e.isIntersecting;
+      if (nameSeen && !rafId && particles.length && wrap.parentElement.classList.contains('canvas-on')) rafId = requestAnimationFrame(draw);
+    }, { rootMargin: '80px' }).observe(wrap);
+    const restObs = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('at-rest', !e.isIntersecting)), { rootMargin: '150px' });
+    document.querySelectorAll('main section').forEach(x => restObs.observe(x));
     let resizeT;
     window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(startCanvas, 200); });
     let lastW = 0;

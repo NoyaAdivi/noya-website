@@ -77,6 +77,7 @@
     '@media (prefers-reduced-motion:reduce){.na-item,.na-a,.na-pm,.na-top,.na-install,.na-chip{animation:none!important;transition:none!important}}' +
     'html.nk-still .na-item,html.nk-still .na-a,html.nk-still .na-pm{animation:none!important;transition:none!important}' +
     '.na-all{display:flex;justify-content:center;margin-top:16px}' +
+    '.na-all[hidden]{display:none}' +
     '.na-all button{border:2px solid #E3DEFF;background:#FBFAFF;color:#5548C8;border-radius:999px;padding:11px 20px;font:700 .95rem Rubik,system-ui,sans-serif;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:transform .2s,box-shadow .25s}' +
     '.na-all button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(85,72,200,.15)}' +
     'html[data-theme=dark] .na-all button{background:#2F2847;border-color:#3E3560;color:#E2DCFF}' +
