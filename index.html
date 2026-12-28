@@ -313,7 +313,7 @@
     :root[data-theme="dark"] .press-cite { color: var(--ink-soft); }
     :root[data-theme="dark"] .press-card::after { opacity: .12; }
     .press-note { color: var(--ink-soft); font-weight: 600; }
-    html[lang="he"] .press-note { display: none; }
+    /* notes show in both languages */
     @media (max-width: 991.98px) { .press-shot, html[dir="rtl"] .press-shot { transform: none; } }
     @media (prefers-reduced-motion: reduce) { .press-float, .press-card::before, .press-sticker { animation: none; } .press-shot::after { display: none; } }
     html.a11y-still .press-shot::after { display: none; }
@@ -435,6 +435,7 @@
     .press-kan .press-shot, .press-kan .press-shot:hover, html[dir="rtl"] .press-kan .press-shot, .press-r13 .press-shot, .press-r13 .press-shot:hover, html[dir="rtl"] .press-r13 .press-shot { transform: none !important; }
     .press-kan .press-shot::after, .press-r13 .press-shot::after { display: none; }
     .press-tv .press-note { flex-basis: 100%; }
+    @media (min-width: 992px) { html[dir="ltr"] .press-tv > div:first-child { order: 2; } }
     a.mako-logo { text-decoration: none; transition: transform .3s ease; }
     a.mako-logo:hover { transform: rotate(-5deg) scale(1.06); color: #fff; }
     /* Tags that jump to the matching skill */
@@ -1592,7 +1593,7 @@ span.press-ribbon-link{cursor:default}
                     <span class="press-sticker" aria-hidden="true" data-i18n="r13Sticker">☀️ Potchim Yom</span>
                     <div class="press-shot press-video">
                       <span class="press-bar" aria-hidden="true"><i></i><i></i><i></i><span class="press-url">13tv.co.il</span></span>
-                      <video id="r13Video" controls playsinline preload="none" poster="assets/press/reshet13-poster.jpg" width="1280" height="720" aria-label="The Reshet 13 interview video" data-i18n-aria="r13VideoAria">
+                      <video id="r13Video" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="none" poster="assets/press/reshet13-poster.jpg" width="1280" height="720" aria-label="The Reshet 13 interview video" data-i18n-aria="r13VideoAria">
                         <source src="assets/press/reshet13-interview.mp4" type="video/mp4">
                       </video>
                     </div>
@@ -1618,7 +1619,7 @@ span.press-ribbon-link{cursor:default}
                     <span class="press-sticker" aria-hidden="true" data-i18n="kanSticker">🔴 Live on air</span>
                     <div class="press-shot press-video">
                       <span class="press-bar" aria-hidden="true"><i></i><i></i><i></i><span class="press-url">kan.org.il</span></span>
-                      <video id="kanVideo" controls playsinline preload="none" poster="assets/press/kan11-poster.jpg" width="1280" height="720" aria-label="The Kan 11 interview video" data-i18n-aria="kanVideoAria">
+                      <video id="kanVideo" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="none" poster="assets/press/kan11-poster.jpg" width="1280" height="720" aria-label="The Kan 11 interview video" data-i18n-aria="kanVideoAria">
                         <source src="assets/press/kan11-interview.mp4" type="video/mp4">
                       </video>
                     </div>
@@ -1628,8 +1629,7 @@ span.press-ribbon-link{cursor:default}
                   <h3 class="press-head" data-i18n="kanHead">Live in the Kan 11 studio</h3>
                   <p class="press-sum" data-i18n="kanSum">I was invited to Sharon and Ori's show on Kan 11 to talk about Okeat: how the idea started, and how I built it on my own while studying computer science.</p>
                   <div class="d-flex flex-wrap align-items-center gap-3">
-                    <a class="btn btn-main" href="https://www.kan.org.il/content/kan/kan-actual/p-11288/1131387/" target="_blank" rel="noopener" data-i18n="pmKanWatch">📺 Watch the full episode ↗</a>
-                    <a class="btn btn-soft" href="https://okeat.vercel.app" target="_blank" rel="noopener" data-i18n="pressOkeat">🗺️ Try Okeat</a>
+                    <a class="btn btn-main" href="https://okeat.vercel.app" target="_blank" rel="noopener" data-i18n="pressOkeat">🗺️ Try Okeat</a>
                     <span class="press-note small" data-i18n="pmKanNote">Sharon and Ori, 17.12.26</span>
                   </div>
                 </div>
