@@ -1,5 +1,5 @@
 // Offline support: pages load from the network first, and from the cache when offline.
-const CACHE = 'noya-v68';
+const CACHE = 'noya-v69';
 const CORE = ['./', './index.html', './manifest.webmanifest', './og-image.png', './icons/icon-192.png', './icons/icon-512.png', './faq.js', './noya-app.js', './assets/press/mako-article.jpg'];
 const LIBS = /^https:\/\/(cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com)\//; // styles and fonts, so the site looks right offline too
 // both languages of Bootstrap, so switching to Hebrew works offline too
