@@ -1196,7 +1196,6 @@ span.press-ribbon-link{cursor:default}
         <canvas id="nameCanvas" aria-hidden="true"></canvas>
         <h1 class="hero-name">Noya<br>Adivi</h1>
       </div>
-      <p class="hint mb-4" aria-hidden="true" data-i18n="hint">✨ Move your cursor over my name</p>
       <p class="lead-hero mb-2" data-i18n="heroLead">3rd-year Computer Science student at HIT who turns ideas into complete, working software, from database to deployment.</p>
       <p class="lead-hero mb-4"><span data-i18n="iBuild">I build</span> <span class="typed" id="typed" aria-live="off">full-stack web apps</span></p>
       <div class="hero-ctas">
@@ -2027,7 +2026,7 @@ span.press-ribbon-link{cursor:default}
       document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
       document.querySelectorAll('[data-suffix]').forEach(el => { el.dataset.suffixNow = el.dataset.suffix; if (el.dataset.done) el.textContent = Number(el.dataset.count).toLocaleString('en-US') + (el.dataset.suffixNow || ''); });
       const hintEl = document.querySelector('[data-i18n="hint"]');
-      if (window.matchMedia('(hover: none)').matches) hintEl.textContent = dict.hintTouch;
+      if (hintEl && window.matchMedia('(hover: none)').matches) hintEl.textContent = dict.hintTouch;
       document.title = l === 'he' ? 'נויה אדיבי | סטודנטית למדעי המחשב' : 'Noya Adivi | Computer Science Student';
       wordIndex = 0; charIndex = 0; deleting = false;
     }
